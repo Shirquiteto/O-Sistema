@@ -485,6 +485,26 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 #cn-status{margin:0}
 #cn-sync{display:block;min-height:1.2em;color:#9fc0e6}
 #cn-botao{margin-top:6px;padding:10px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
+
+/* amigos */
+.janela[data-aba="Amigos"]{display:flex;flex-direction:column;gap:12px}
+.janela[data-aba="Amigos"][hidden]{display:none}
+#am-com,#am-sem{display:flex;flex-direction:column;gap:12px}
+#am-com[hidden],#am-sem[hidden],.am-grupo[hidden],#am-vazio[hidden]{display:none}
+#am-meu,#am-msg,#am-vazio,#am-sem p{margin:0}
+#am-id{color:#ffd76a;font-size:1.3rem;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#am-msg{min-height:1.3em;color:var(--hi)}
+#am-vazio{color:#9fc0e6}
+#am-form{display:flex;gap:8px;align-items:flex-end}
+#am-form label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:#9fc0e6}
+#am-form input{box-sizing:border-box;width:100%;padding:10px;font:500 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#020817;border:1.5px solid var(--glow);border-radius:6px}
+.janela[data-aba="Amigos"] h2{margin:6px 0 0;font-size:1.1rem}
+.janela[data-aba="Amigos"] ul{list-style:none;margin:0;padding:0}
+.janela[data-aba="Amigos"] li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #0b5cff55}
+.janela[data-aba="Amigos"] li div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.janela[data-aba="Amigos"] li small{color:#9fc0e6}
+.janela[data-aba="Amigos"] #am-form button,.janela[data-aba="Amigos"] li button,#am-copiar,#am-sem button{flex:none;padding:8px 12px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
+#am-copiar{padding:4px 10px;font-size:.85rem;margin-left:6px}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -515,7 +535,7 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <p id="s-extras" hidden></p>
         <p id="pontos" aria-live="polite" hidden></p>
       </div>
-      <nav aria-label="Menu"><button type="button" data-ir="Inventário"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-10 12-10s12 3 12 10v24H12zM18 9V5h12v4M12 28h24M18 28v6M30 28v6"/></svg><span>INVENTÁRIO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Missões"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h24v30c0 3-2 5-5 5H13c-3 0-5-2-5-5v-3h20M14 7c-3 0-4 2-4 5h4v22M20 15h12M20 22h12M20 29h12"/></svg><span>MISSÕES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Equipar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 10-7 16-16 19-9-3-16-9-16-19V11zM24 13v22M16 22h16"/></svg><span>EQUIPAMENTO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Habilidades"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7.5L12 42l3-14L5 19l13.5-1.5z"/></svg><span>HABILIDADES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Loja"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-3 24H11zM17 22v-9c0-4 3-7 7-7s7 3 7 7v9"/></svg><span>LOJA</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Dungeon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43V22C8 12 15 5 24 5s16 7 16 17v21zM16 43V24c0-5 4-9 8-9s8 4 8 9v19M24 15v28"/></svg><span>DUNGEON</span><i aria-hidden="true">›</i></button></nav>
+      <nav aria-label="Menu"><button type="button" data-ir="Inventário"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-10 12-10s12 3 12 10v24H12zM18 9V5h12v4M12 28h24M18 28v6M30 28v6"/></svg><span>INVENTÁRIO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Missões"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h24v30c0 3-2 5-5 5H13c-3 0-5-2-5-5v-3h20M14 7c-3 0-4 2-4 5h4v22M20 15h12M20 22h12M20 29h12"/></svg><span>MISSÕES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Equipar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 10-7 16-16 19-9-3-16-9-16-19V11zM24 13v22M16 22h16"/></svg><span>EQUIPAMENTO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Habilidades"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7.5L12 42l3-14L5 19l13.5-1.5z"/></svg><span>HABILIDADES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Loja"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-3 24H11zM17 22v-9c0-4 3-7 7-7s7 3 7 7v9"/></svg><span>LOJA</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Dungeon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43V22C8 12 15 5 24 5s16 7 16 17v21zM16 43V24c0-5 4-9 8-9s8 4 8 9v19M24 15v28"/></svg><span>DUNGEON</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Amigos"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="7"/><path d="M4 41c0-8 6-13 14-13s14 5 14 13M34 11a6 6 0 010 12M38 29c4 2 6 6 6 12"/></svg><span>AMIGOS</span><i aria-hidden="true">›</i></button></nav>
       <button id="adm-abrir" type="button">Administrador (teste)</button>
       <button id="recomecar" type="button">Recomeçar do início (teste)</button>
     </section>
@@ -537,6 +557,27 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
       <p id="cn-status"></p>
       <small id="cn-sync" aria-live="polite"></small>
       <button type="button" id="cn-botao">Entrar / criar conta</button>
+    </section>
+    <section class="janela" data-aba="Amigos" hidden>
+      <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
+      <h1>AMIGOS</h1>
+      <div id="am-sem" hidden>
+        <p>Entre em uma conta para receber seu ID e adicionar amigos.</p>
+        <button type="button" data-ir="Perfil">Ir ao Perfil</button>
+      </div>
+      <div id="am-com">
+        <p id="am-meu">Seu ID: <b id="am-id">00000</b> <button type="button" id="am-copiar">Copiar</button></p>
+        <form id="am-form">
+          <label>ID do amigo<input id="am-alvo" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="Ex.: 00002"></label>
+          <button type="submit">Adicionar</button>
+        </form>
+        <p id="am-msg" aria-live="polite"></p>
+        <div class="am-grupo" id="am-g-recebidos" hidden><h2>Pedidos recebidos</h2><ul id="am-recebidos"></ul></div>
+        <div class="am-grupo" id="am-g-enviados" hidden><h2>Pedidos enviados</h2><ul id="am-enviados"></ul></div>
+        <h2>Amigos</h2>
+        <p id="am-vazio">Você ainda não tem amigos. Peça o ID de alguém e adicione acima.</p>
+        <ul id="am-amigos"></ul>
+      </div>
     </section>
     <section class="janela" data-aba="Habilidades" hidden>
       <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
@@ -963,7 +1004,7 @@ function guardarSessao(r){
 }
 function sair(){
   sessao = null; nuvemPronto = false; clearTimeout(nuvemTempo);
-  gravarLocal('sessao', null); gravarLocal('nuvemEm', null); nuvemStatus();
+  gravarLocal('sessao', null); gravarLocal('nuvemEm', null); gravarLocal('idJogador', null); perfilEnviado = ''; mostrarId(0); nuvemStatus();
 }
 // renova a chave de acesso quando está perto de vencer; sem internet, mantém a conta
 async function tokenValido(){
@@ -994,7 +1035,7 @@ async function nuvemSalvar(segundoPlano = false){
   if (!sessao || !nuvemPronto) return;
   if (nuvemOcupado) return nuvemAgendar();
   nuvemOcupado = true; nuvemPendente = false; nuvemStatus('Sincronizando…');
-  try { await nuvemEnviar(pacote(), segundoPlano); nuvemStatus(`Salvo na nuvem às ${hora()}`); }
+  try { await nuvemEnviar(pacote(), segundoPlano); nuvemStatus(`Salvo na nuvem às ${hora()}`); registrarPerfil().catch(() => {}); }
   catch (e) { nuvemStatus(falha(e)); nuvemAgendar(30000); }
   nuvemOcupado = false;
 }
@@ -1013,10 +1054,29 @@ async function apagarSave(){
 }
 
 // diz o motivo real da falha (o jogo continua salvo no aparelho)
-const falha = e => (e.status === 404 || e.codigo === 'PGRST205' ? 'A tabela "saves" não foi encontrada no Supabase: rode o SQL de criação.'
+const motivo = e => (e.codigo === 'PGRST205' ? 'A tabela "saves" ou "perfis" não foi encontrada no Supabase: rode o SQL de criação.'
+  : e.codigo === 'PGRST202' ? 'As funções de amizade não existem no Supabase: rode o SQL de amigos.'
+  : e.status === 404 ? 'Recurso não encontrado no Supabase: rode o SQL de criação.'
   : e.status === 401 || e.status === 403 ? 'O servidor recusou o acesso (confira as regras da tabela ou entre de novo).'
   : e.status ? `Erro do servidor (${e.status}${e.codigo ? ' ' + e.codigo : ''}).`
-  : e.message === 'sem sessão' ? 'Sessão expirada: entre de novo.' : 'Sem conexão com o servidor.') + ' O progresso continua salvo neste aparelho.';
+  : e.message === 'sem sessão' ? 'Sessão expirada: entre de novo.' : 'Sem conexão com o servidor.');
+const falha = e => motivo(e) + ' O progresso continua salvo neste aparelho.';
+// chama uma função do servidor (amizades e perfil)
+async function nuvemRpc(fn, corpo = {}){
+  const token = await tokenValido();
+  if (!token) throw new Error('sem sessão');
+  return nuvemApi('/rest/v1/rpc/' + fn, { metodo:'POST', token, corpo });
+}
+// perfil público: o servidor dá o ID sequencial (1, 2, 3...) e guarda nome e nível para os amigos verem
+const formatarId = n => String(n).padStart(5, '0');
+const mostrarId = n => { $('pf-id').value = n ? formatarId(n) : '00000'; };
+let perfilEnviado = '';
+async function registrarPerfil(){
+  const nome = lerLocal('nomeJogador') || 'Jogador', nivel = ficha.nivel || 1, marca = `${nome}|${nivel}|${sessao?.uid}`;
+  if (marca === perfilEnviado) return;
+  const [p] = await nuvemRpc('meu_perfil', { p_nome:nome, p_nivel:nivel });
+  perfilEnviado = marca; gravarLocal('idJogador', p.id_num); mostrarId(p.id_num);
+}
 const nivelDe = dados => { try { return JSON.parse(dados.ficha).nivel || 1; } catch { return 1; } };
 function nuvemAdotar(linha){
   for (const k of CHAVES_SAVE) gravarLocal(k, linha.dados[k]);
@@ -1041,6 +1101,7 @@ async function nuvemIniciar(){
     }
     if (local) await nuvemEnviar();
     nuvemPronto = true; nuvemStatus(local ? `Salvo na nuvem às ${hora()}` : '');
+    registrarPerfil().catch(() => {});
   } catch (e) { nuvemStatus(falha(e)); nuvemPronto = true; nuvemAgendar(30000); }
 }
 function nuvemConflito(nuvem){
@@ -1075,7 +1136,7 @@ $('cn-botao').addEventListener('click', () => {
 $('cn-form').addEventListener('submit', e => { e.preventDefault(); nuvemAutenticar(false); });
 $('cn-criar').addEventListener('click', () => nuvemAutenticar(true));
 $('cn-fechar').addEventListener('click', () => $('conta').hidden = true);
-nuvemStatus();
+nuvemStatus(); mostrarId(+lerLocal('idJogador'));
 setTimeout(nuvemIniciar, 500);
 // foto do jogador: reduzida e salva no aparelho
 function mostrarFoto(url){ for (const id of ['foto', 'foto2']) { const img = $(id); img.src = url; img.hidden = false; } }
@@ -1717,6 +1778,67 @@ $('m-form').addEventListener('submit', e => {
   missoes.push({ texto, feita: null }); salvar();
   $('m-texto').value = ''; $('m-form').hidden = true; desenharMissoes();
 });
+// AMIGOS: adicionar pelo ID (precisa de conta). Nomes vindos de outros jogadores entram só como texto, nunca como HTML.
+const MSG_PEDIDO = {
+  ok:'Pedido enviado! Ele aparece como amigo quando a pessoa aceitar.', aceito:'Vocês agora são amigos!',
+  nao_encontrado:'Nenhum jogador com esse ID.', proprio:'Esse é o seu próprio ID.', ja_amigos:'Vocês já são amigos.',
+  ja_pedido:'Você já enviou um pedido para essa pessoa.', sem_perfil:'Seu perfil ainda não foi criado. Tente de novo em instantes.'
+};
+const amMsg = t => $('am-msg').textContent = t;
+function amLinha(j, ...acoes){
+  const li = document.createElement('li'), div = document.createElement('div'), nome = document.createElement('b'), info = document.createElement('small');
+  nome.textContent = j.nome; info.textContent = `Nível ${j.nivel} · ID ${formatarId(j.id_num)}`;
+  div.append(nome, info); li.append(div);
+  for (const [texto, fazer, confirmar] of acoes) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
+    b.addEventListener('click', () => {
+      if (confirmar && !b.dataset.certeza) { // primeiro toque pede confirmação
+        b.dataset.certeza = '1'; b.textContent = 'Confirmar?';
+        return void setTimeout(() => { delete b.dataset.certeza; b.textContent = texto; }, 3000);
+      }
+      fazer(j);
+    });
+    li.append(b);
+  }
+  return li;
+}
+async function amAcao(fn, id, aceitar){
+  try { await nuvemRpc(fn, aceitar === undefined ? { p_id:id } : { p_id:id, p_aceitar:aceitar }); amMsg(''); }
+  catch (e) { amMsg(motivo(e)); }
+  desenharAmigos();
+}
+async function desenharAmigos(){
+  const logado = !!sessao;
+  $('am-sem').hidden = logado; $('am-com').hidden = !logado;
+  if (!logado) return;
+  $('am-id').textContent = formatarId(+lerLocal('idJogador') || 0);
+  try {
+    await registrarPerfil();
+    $('am-id').textContent = formatarId(+lerLocal('idJogador') || 0);
+    const lista = await nuvemRpc('listar_amizades'), por = estado => lista.filter(j => j.estado === estado);
+    $('am-recebidos').replaceChildren(...por('recebido').map(j => amLinha(j,
+      ['Aceitar', () => amAcao('responder_amizade', j.id_num, true)], ['Recusar', () => amAcao('responder_amizade', j.id_num, false)])));
+    $('am-enviados').replaceChildren(...por('enviado').map(j => amLinha(j, ['Cancelar', () => amAcao('remover_amizade', j.id_num), true])));
+    $('am-amigos').replaceChildren(...por('amigo').map(j => amLinha(j, ['Remover', () => amAcao('remover_amizade', j.id_num), true])));
+    $('am-g-recebidos').hidden = !por('recebido').length; $('am-g-enviados').hidden = !por('enviado').length;
+    $('am-vazio').hidden = por('amigo').length > 0;
+  } catch (e) { amMsg(motivo(e)); }
+}
+$('am-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const txt = $('am-alvo').value.trim();
+  if (!/^\d{1,9}$/.test(txt) || +txt < 1) return amMsg('Digite o ID do amigo (só números).');
+  amMsg('Enviando…');
+  try { amMsg(MSG_PEDIDO[await nuvemRpc('pedir_amizade', { p_id:+txt })] || 'Não foi possível adicionar.'); $('am-alvo').value = ''; }
+  catch (err) { amMsg(motivo(err)); }
+  desenharAmigos();
+});
+$('am-copiar').addEventListener('click', () => {
+  const id = formatarId(+lerLocal('idJogador') || 0);
+  (navigator.clipboard?.writeText(id) || Promise.reject()).then(() => amMsg('ID copiado!'), () => amMsg(`Seu ID: ${id}`));
+});
+document.querySelector('nav [data-ir="Amigos"]').addEventListener('click', desenharAmigos);
+setInterval(() => { if (!document.querySelector('[data-aba="Amigos"]').hidden && !document.hidden) desenharAmigos(); }, 20000);
 // PERSONAGEM em vetor: corpo branco + camadas de calça, camiseta e cabelo
 const PELE = '#fdfdfd', TRACO = '#1b2333';
 const p = (d, cor, extra = '') => `<path d="${d}" fill="${cor}" stroke="${TRACO}" stroke-width="2.5" stroke-linejoin="round" ${extra}/>`;
