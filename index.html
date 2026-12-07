@@ -995,7 +995,7 @@ async function nuvemSalvar(segundoPlano = false){
   if (nuvemOcupado) return nuvemAgendar();
   nuvemOcupado = true; nuvemPendente = false; nuvemStatus('Sincronizando…');
   try { await nuvemEnviar(pacote(), segundoPlano); nuvemStatus(`Salvo na nuvem às ${hora()}`); }
-  catch { nuvemStatus('Sem conexão: o progresso continua salvo neste aparelho.'); nuvemAgendar(30000); }
+  catch (e) { nuvemStatus(falha(e)); nuvemAgendar(30000); }
   nuvemOcupado = false;
 }
 function nuvemAgendar(espera = 4000){
@@ -1012,6 +1012,11 @@ async function apagarSave(){
   try { await Promise.race([nuvemEnviar({}, true), new Promise((_, no) => setTimeout(no, 2500))]); gravarLocal('nuvemApagar', null); } catch {}
 }
 
+// diz o motivo real da falha (o jogo continua salvo no aparelho)
+const falha = e => (e.status === 404 || e.codigo === 'PGRST205' ? 'A tabela "saves" não foi encontrada no Supabase: rode o SQL de criação.'
+  : e.status === 401 || e.status === 403 ? 'O servidor recusou o acesso (confira as regras da tabela ou entre de novo).'
+  : e.status ? `Erro do servidor (${e.status}${e.codigo ? ' ' + e.codigo : ''}).`
+  : e.message === 'sem sessão' ? 'Sessão expirada: entre de novo.' : 'Sem conexão com o servidor.') + ' O progresso continua salvo neste aparelho.';
 const nivelDe = dados => { try { return JSON.parse(dados.ficha).nivel || 1; } catch { return 1; } };
 function nuvemAdotar(linha){
   for (const k of CHAVES_SAVE) gravarLocal(k, linha.dados[k]);
@@ -1036,7 +1041,7 @@ async function nuvemIniciar(){
     }
     if (local) await nuvemEnviar();
     nuvemPronto = true; nuvemStatus(local ? `Salvo na nuvem às ${hora()}` : '');
-  } catch { nuvemStatus('Sem conexão: o progresso continua salvo neste aparelho.'); nuvemPronto = true; nuvemAgendar(30000); }
+  } catch (e) { nuvemStatus(falha(e)); nuvemPronto = true; nuvemAgendar(30000); }
 }
 function nuvemConflito(nuvem){
   $('cn-nuvem').textContent = `Nuvem: nível ${nivelDe(nuvem.dados)}`;
@@ -1045,7 +1050,7 @@ function nuvemConflito(nuvem){
   $('cn-usar-nuvem').onclick = () => nuvemAdotar(nuvem);
   $('cn-usar-local').onclick = async () => {
     $('conta').hidden = true; nuvemPronto = true; nuvemStatus('Sincronizando…');
-    try { await nuvemEnviar(); nuvemStatus(`Salvo na nuvem às ${hora()}`); } catch { nuvemStatus('Sem conexão: o progresso continua salvo neste aparelho.'); nuvemAgendar(30000); }
+    try { await nuvemEnviar(); nuvemStatus(`Salvo na nuvem às ${hora()}`); } catch (e) { nuvemStatus(falha(e)); nuvemAgendar(30000); }
   };
 }
 
