@@ -50,11 +50,10 @@ body{background:var(--bg);overflow:hidden}
 .trilho{height:10px;border:1px solid var(--glow);border-radius:99px;box-shadow:0 0 8px var(--glow);overflow:hidden}
 .trilho i{display:block;height:100%;width:0;background:var(--hi)}
 .breve{text-align:center;font-size:1.4rem;margin-top:40%}
-#recomecar{display:block;margin:20px auto 0;background:none;border:0;color:#7f9fc4;font:inherit;text-decoration:underline;cursor:pointer}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 nav button{padding:12px 0;font:600 .95rem "Exo 2",system-ui,sans-serif;color:#dff1ff;background:#020817;border:1.5px solid #0b5cff88;border-radius:6px;cursor:pointer}
 nav button[aria-current]{background:#0a318a;color:#fff;border-color:var(--hi);box-shadow:0 0 12px var(--glow)}
-nav button:focus-visible,#recomecar:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+nav button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .roda{list-style:none;position:relative;width:calc(100% - 24px);max-width:300px;aspect-ratio:1;margin:14px auto 0;padding:0}
 .roda::before{content:"";position:absolute;left:16%;right:16%;top:13%;bottom:13%;border:1px solid #0b5cff99;border-radius:50%;box-shadow:0 0 14px #0b5cff88,inset 0 0 14px #0b5cff55}
 .roda li{position:absolute;display:flex;align-items:center;translate:-28px -50%}
@@ -83,12 +82,12 @@ nav button:focus-visible,#recomecar:focus-visible{outline:2px solid var(--hi);ou
 #m-mais{display:block;margin:18px auto 0;width:52px;height:52px;border-radius:50%;font:400 30px/1 system-ui,sans-serif}
 #m-mais[hidden]{display:none}
 .janela input:focus-visible,.janela button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-#premio,#admin,#detalhe{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:24px;background:#000c}
-#premio[hidden],#admin[hidden],#detalhe[hidden],#pontos[hidden]{display:none}
-#premio>div,#admin>div,#detalhe>div{box-sizing:border-box;width:100%;max-width:360px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:24px 20px;text-align:center;
+#premio,#detalhe{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:24px;background:#000c}
+#premio[hidden],#detalhe[hidden],#pontos[hidden]{display:none}
+#premio>div,#detalhe>div{box-sizing:border-box;width:100%;max-width:360px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:24px 20px;text-align:center;
   background:#020817;border:1.5px solid var(--hi);border-radius:6px;box-shadow:0 0 24px var(--glow),inset 0 0 24px #0b5cff66}
-#premio p,#admin p{margin:0 0 8px;font-size:1.35rem;line-height:1.4}
-#premio button,#admin button,#detalhe button{padding:13px;font:600 1.15rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;box-shadow:0 0 10px var(--glow);cursor:pointer}
+#premio p{margin:0 0 8px;font-size:1.35rem;line-height:1.4}
+#premio button,#detalhe button{padding:13px;font:600 1.15rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;box-shadow:0 0 10px var(--glow);cursor:pointer}
 #pontos{margin:14px 0 0;text-align:center;color:var(--hi);font-size:1.05rem}
 .roda li.pode{cursor:pointer}
 .roda li.pode svg{border-color:var(--hi);box-shadow:0 0 18px var(--hi)}
@@ -113,9 +112,6 @@ nav button:focus-visible,#recomecar:focus-visible{outline:2px solid var(--hi);ou
 .trilho.hp i{background:#ff4d6a}
 #inventario li.secao{padding:14px 0 4px;color:var(--hi);font-size:1.2rem}
 #inventario li.equipado b::after,#vitrine li.equipado b::after,#venda li.equipado b::after{content:" ✓";color:var(--hi)}
-#adm-abrir{display:block;margin:18px auto 0;padding:8px 18px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
-#adm-abrir+#recomecar{margin-top:10px}
-#admin #adm-recado{min-height:1.4em;margin:0;font-size:1.05rem;color:var(--hi)}
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sub button{padding:10px 4px;font:600 .9rem "Exo 2",system-ui,sans-serif;color:#dff1ff;background:#031030;border:1.5px solid #0b5cff88;border-radius:6px;cursor:pointer}
 .sub button[aria-pressed="true"]{background:#0a318a;color:#fff;border-color:var(--hi)}
@@ -208,9 +204,9 @@ body,#menu{background:#030b17}
 .janela[data-aba="Perfil"] input,.janela[data-aba="Perfil"] textarea{box-sizing:border-box;width:100%;padding:10px;font:500 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#020817;border:1.5px solid var(--glow);border-radius:6px;resize:none}
 .janela[data-aba="Perfil"] input[readonly]{color:#9fc0e6}
 .janela[data-aba="Perfil"] h2{margin:8px 0 0;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase}
-#pf-criaturas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-#pf-criaturas li{display:flex;justify-content:space-between;padding:8px 12px;background:#020817;border:1px solid var(--glow);border-radius:6px}
-#pf-criaturas li.total{font-weight:700;color:#ffd76a}
+#pf-criaturas,#pj-criaturas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+#pf-criaturas,#pj-criaturas li{display:flex;justify-content:space-between;padding:8px 12px;background:#020817;border:1px solid var(--glow);border-radius:6px}
+#pf-criaturas,#pj-criaturas li.total{font-weight:700;color:#ffd76a}
 #cena{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;background:#000;text-align:center;font:500 1.35rem/1.45 "Exo 2",system-ui,sans-serif;color:#dff1ff}
 #cena[hidden]{display:none}
 #cena p,#cena-botoes{margin:0;max-width:22ch;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
@@ -300,12 +296,12 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 #cal-legenda span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px}
 #premio-titulo{margin:0;padding-bottom:10px;border-bottom:1px solid var(--glow);font-size:1.5rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 8px var(--glow),0 0 20px var(--glow)}
 /* abertura de janela: abre numa linha de luz e se expande, como em jogo */
-.janela,#premio>div,#premio>div>div,#admin>div,#detalhe>div,#tutorial>div,#escolher,#jogador.visivel,#cena:not([hidden]){animation:abrir-janela .45s cubic-bezier(.2,.9,.3,1) backwards}
-#premio,#admin,#detalhe,#tutorial{animation:surgir .25s backwards}
+.janela,#premio>div,#premio>div>div,#detalhe>div,#tutorial>div,#escolher,#jogador.visivel,#cena:not([hidden]){animation:abrir-janela .45s cubic-bezier(.2,.9,.3,1) backwards}
+#premio,#detalhe,#tutorial{animation:surgir .25s backwards}
 #recado{animation:abrir-janela .35s backwards}
 @keyframes abrir-janela{0%{opacity:0;transform:scale(.3,.012);filter:brightness(3)}35%{opacity:1;transform:scale(1.03,.012);filter:brightness(2.6)}75%{transform:scale(1,1.025);filter:brightness(1.35)}100%{opacity:1;transform:none;filter:none}}
 @keyframes surgir{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.janela,#premio,#premio>div,#premio>div>div,#admin,#admin>div,#detalhe,#detalhe>div,#tutorial,#tutorial>div,#escolher,#jogador.visivel,#cena:not([hidden]),#recado{animation:none}}
+@media (prefers-reduced-motion:reduce){.janela,#premio,#premio>div,#premio>div>div,#detalhe,#detalhe>div,#tutorial,#tutorial>div,#escolher,#jogador.visivel,#cena:not([hidden]),#recado{animation:none}}
 #t-abrir{padding:2px 8px;font:700 .75rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1px solid var(--glow);border-radius:4px;box-shadow:0 0 8px var(--glow);cursor:pointer}
 #titulos{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:24px;background:#000c;animation:surgir .25s backwards}
 #titulos[hidden]{display:none}
@@ -566,7 +562,7 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 @media (prefers-reduced-motion:reduce){#glitch-aviso,#glitch-aviso::after,#glitch-aviso h2{animation:none}#glitch-aviso h2::before,#glitch-aviso h2::after{display:none}}
 
 /* molduras de perfil: a imagem tem um vão de ~78% no meio, então ela é desenhada maior que a foto */
-#avatar[data-moldura]::after,#pf-foto[data-moldura]::after{content:"";position:absolute;left:50%;top:50%;width:135%;height:135%;translate:-50% -51.2%;background:var(--moldura) center/contain no-repeat;pointer-events:none}
+#avatar[data-moldura]::after,#pf-foto[data-moldura]::after,#pj-foto[data-moldura]::after{content:"";position:absolute;left:50%;top:50%;width:135%;height:135%;translate:-50% -51.2%;background:var(--moldura) center/contain no-repeat;pointer-events:none}
 #pf-molduras{list-style:none;margin:0;padding:0}
 #pf-molduras[hidden],#pf-molduras-vazio[hidden]{display:none}
 #pf-molduras li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #0b5cff55}
@@ -576,6 +572,26 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 #pf-molduras button{flex:none;padding:8px 14px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
 #pf-molduras li.uso button{background:#0a318a;border-color:var(--hi)}
 .topo-menu:has(#avatar[data-moldura]){height:132px} /* abre espaço para a moldura, que é maior que a foto */
+
+/* perfil de outro jogador */
+.janela[data-aba="Jogador"]{display:flex;flex-direction:column;gap:12px}
+.janela[data-aba="Jogador"][hidden]{display:none}
+#pj-capa{position:relative;margin-bottom:52px}
+#pj-banner{height:130px;border:1.5px solid var(--glow);border-radius:6px;background:linear-gradient(135deg,#06205c,#0a3a8f 55%,#06205c) center/cover;box-shadow:inset 0 0 24px #2f8fff44}
+#pj-foto{position:absolute;left:50%;bottom:-48px;translate:-50% 0;width:96px;height:96px;border:2.5px solid var(--hi);border-radius:50%;background:#050f20;box-shadow:0 0 16px var(--glow)}
+#pj-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#pj-nome{margin:0;text-align:center;font-size:1.4rem}
+#pj-id{margin:0;text-align:center;color:#ffd76a;letter-spacing:.12em}
+#pj-bio{margin:0;padding:10px;min-height:3em;white-space:pre-wrap;overflow-wrap:anywhere;color:#dff1ff;background:#020817;border:1.5px solid #0b5cff88;border-radius:6px}
+#pj-bio.vazia{color:#9fc0e6}
+#pj-moldura-nome{margin:0;color:#9fc0e6}
+.janela[data-aba="Jogador"] h2{margin:8px 0 0;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase}
+#pj-nome{text-transform:none;letter-spacing:0}
+#pj-msg{margin:0;min-height:1.3em;color:var(--hi)}
+#pj-acoes{display:flex;flex-wrap:wrap;gap:10px}
+#pj-acoes button{flex:1;padding:12px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
+/* linhas clicáveis que abrem o perfil */
+#rk-lista li[role="button"],.janela[data-aba="Amigos"] li div[role="button"]{cursor:pointer}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -608,8 +624,6 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <p id="pontos" aria-live="polite" hidden></p>
       </div>
       <nav aria-label="Menu"><button type="button" data-ir="Inventário"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-10 12-10s12 3 12 10v24H12zM18 9V5h12v4M12 28h24M18 28v6M30 28v6"/></svg><span>INVENTÁRIO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Missões"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h24v30c0 3-2 5-5 5H13c-3 0-5-2-5-5v-3h20M14 7c-3 0-4 2-4 5h4v22M20 15h12M20 22h12M20 29h12"/></svg><span>MISSÕES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Equipar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 10-7 16-16 19-9-3-16-9-16-19V11zM24 13v22M16 22h16"/></svg><span>EQUIPAMENTO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Habilidades"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7.5L12 42l3-14L5 19l13.5-1.5z"/></svg><span>HABILIDADES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Loja"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-3 24H11zM17 22v-9c0-4 3-7 7-7s7 3 7 7v9"/></svg><span>LOJA</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Dungeon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43V22C8 12 15 5 24 5s16 7 16 17v21zM16 43V24c0-5 4-9 8-9s8 4 8 9v19M24 15v28"/></svg><span>DUNGEON</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Amigos"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="7"/><path d="M4 41c0-8 6-13 14-13s14 5 14 13M34 11a6 6 0 010 12M38 29c4 2 6 6 6 12"/></svg><span>AMIGOS</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Evento" id="ev-nav"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM6 14h36v6H6zM24 14v28M24 14c-3-7-12-8-12-3s9 3 12 3zM24 14c3-7 12-8 12-3s-9 3-12 3z"/></svg><span>EVENTO</span><b id="ev-ponto" hidden></b><i aria-hidden="true">›</i></button></nav>
-      <button id="adm-abrir" type="button">Administrador (teste)</button>
-      <button id="recomecar" type="button">Recomeçar do início (teste)</button>
     </section>
     <section class="janela" data-aba="Perfil" hidden>
       <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
@@ -676,6 +690,23 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
       <p id="ev-titulo"></p>
       <div id="ev-grade"></div>
       <p id="ev-nota"></p>
+    </section>
+    <section class="janela" data-aba="Jogador" hidden>
+      <button type="button" class="voltar" id="pj-voltar">‹ Voltar</button>
+      <h1>JOGADOR</h1>
+      <div id="pj-capa">
+        <div id="pj-banner"></div>
+        <div id="pj-foto"><img id="pj-img" alt="" hidden></div>
+      </div>
+      <h2 id="pj-nome"></h2>
+      <p id="pj-id"></p>
+      <p id="pj-bio"></p>
+      <h2>Molduras</h2>
+      <p id="pj-moldura-nome"></p>
+      <h2>Criaturas abatidas</h2>
+      <ul id="pj-criaturas"></ul>
+      <p id="pj-msg" aria-live="polite"></p>
+      <div id="pj-acoes"></div>
     </section>
     <section class="janela" data-aba="Habilidades" hidden>
       <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
@@ -762,20 +793,6 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <p id="so-nome"></p>
         <p id="so-efeito"></p>
         <button type="button" id="so-ok">Guardar</button>
-      </div>
-    </div>
-    <div id="admin" role="dialog" aria-modal="true" aria-labelledby="adm-titulo" hidden>
-      <div>
-        <p id="adm-titulo">Administrador</p>
-        <button type="button" id="adm-pontos">+5 pontos de status</button>
-        <button type="button" id="adm-item">1 item misterioso</button>
-        <button type="button" id="adm-ouro5">+5 de ouro</button>
-        <button type="button" id="adm-ouro">+10 de ouro</button>
-        <button type="button" id="adm-xp">+100 de XP</button>
-        <button type="button" id="adm-xp1000">+1000 de XP</button>
-        <button type="button" id="adm-fadiga">Zerar fadiga</button>
-        <p id="adm-recado" role="status"></p>
-        <button type="button" id="adm-fechar">Fechar</button>
       </div>
     </div>
     <div id="hab-escolha" role="dialog" aria-modal="true" aria-labelledby="he-titulo" hidden>
@@ -1118,7 +1135,7 @@ function guardarSessao(r){
 }
 function sair(){
   sessao = null; nuvemPronto = false; clearTimeout(nuvemTempo);
-  gravarLocal('sessao', null); gravarLocal('nuvemEm', null); gravarLocal('idJogador', null); perfilEnviado = ''; mostrarId(0); nuvemStatus();
+  gravarLocal('sessao', null); gravarLocal('nuvemEm', null); gravarLocal('idJogador', null); perfilEnviado = publicoEnviado = imagensEnviadas = ''; mostrarId(0); nuvemStatus();
 }
 // renova a chave de acesso quando está perto de vencer; sem internet, mantém a conta
 async function tokenValido(){
@@ -1184,12 +1201,22 @@ async function nuvemRpc(fn, corpo = {}){
 // perfil público: o servidor dá o ID sequencial (1, 2, 3...) e guarda nome e nível para os amigos verem
 const formatarId = n => String(n).padStart(5, '0');
 const mostrarId = n => { $('pf-id').value = n ? formatarId(n) : '00000'; };
-let perfilEnviado = '';
+let perfilEnviado = '', publicoEnviado = '', imagensEnviadas = '';
+const marcaImg = s => s ? `${s.length}:${s.slice(0, 40)}:${s.slice(-40)}` : '';
+// parte pública do perfil (biografia, moldura, monstros e imagens): só envia o que mudou
+async function publicarPerfil(){
+  const bio = lerLocal('bio') || '', moldura = moldurasDoJogador.uso || '', gob = ficha.goblins || 0, lob = ficha.lobos || 0, marca = `${bio}|${moldura}|${gob}|${lob}|${sessao?.uid}`;
+  if (marca !== publicoEnviado) { await nuvemRpc('meu_perfil_publico', { p_bio:bio, p_moldura:moldura, p_goblins:gob, p_lobos:lob }); publicoEnviado = marca; }
+  const foto = lerLocal('foto') || '', banner = lerLocal('banner') || '', img = `${marcaImg(foto)}#${marcaImg(banner)}#${sessao?.uid}`;
+  if (img !== imagensEnviadas) { await nuvemRpc('minhas_imagens', { p_foto:foto, p_banner:banner }); imagensEnviadas = img; }
+}
 async function registrarPerfil(){
   const nome = lerLocal('nomeJogador') || 'Jogador', nivel = ficha.nivel || 1, xp = xpTotal(), ouro = ficha.ouro || 0, marca = `${nome}|${nivel}|${xp}|${ouro}|${sessao?.uid}`;
-  if (marca === perfilEnviado) return;
-  const [p] = await nuvemRpc('meu_perfil', { p_nome:nome, p_nivel:nivel, p_xp:xp, p_ouro:ouro });
-  perfilEnviado = marca; gravarLocal('idJogador', p.id_num); mostrarId(p.id_num);
+  if (marca !== perfilEnviado) {
+    const [p] = await nuvemRpc('meu_perfil', { p_nome:nome, p_nivel:nivel, p_xp:xp, p_ouro:ouro });
+    perfilEnviado = marca; gravarLocal('idJogador', p.id_num); mostrarId(p.id_num);
+  }
+  await publicarPerfil().catch(() => {});
 }
 const nivelDe = dados => { try { return JSON.parse(dados.ficha).nivel || 1; } catch { return 1; } };
 function nuvemAdotar(linha){
@@ -1317,7 +1344,6 @@ $('foto-arquivo').addEventListener('change', async e => {
     localStorage.setItem('foto', url); nuvemAgendar();
   } catch {}
 });
-$('recomecar').addEventListener('click', () => apagarSave().finally(() => location.reload()));
 // MISSÕES DIÁRIAS: a lista fica salva; as marcações valem só para o dia em Brasília
 const MINIMO = 3, MAXIMO = 8;
 const relogioBrasilia = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo',
@@ -1757,38 +1783,13 @@ document.querySelectorAll('.atr li:not(.livres)').forEach((li, i) => {
   li.addEventListener('click', somar);
   li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); somar(); } });
 });
-let sumir, peloAdmin = false;
+let sumir;
 function avisar(texto){
   $('recado').textContent = texto; clearTimeout(sumir); sumir = setTimeout(() => $('recado').textContent = '', 3500);
 }
-// administrador: recompensas sem limite, sem gastar o prêmio do dia
-$('adm-abrir').addEventListener('click', () => { $('adm-recado').textContent = ''; $('admin').hidden = false; });
-$('adm-fechar').addEventListener('click', () => $('admin').hidden = true);
-$('adm-pontos').addEventListener('click', () => {
-  const total = equipado('adaga') ? 6 : 5;
-  ficha.pontos += total; salvarFicha(); desenharFicha();
-  $('adm-recado').textContent = `+${total} pontos. Disponíveis: ${ficha.pontos}`;
-});
-for (const [id, valor] of [['adm-ouro5', 5], ['adm-ouro', 10]]) $(id).addEventListener('click', () => {
-  ficha.ouro += valor; salvarFicha(); desenharFicha(); $('adm-recado').textContent = `+${valor} de ouro. Total: ${ficha.ouro}`;
-});
-$('adm-xp').addEventListener('click', () => {
-  ganharXp(100); salvarFicha(); desenharFicha(); $('adm-recado').textContent = `+100 de XP. Nível ${ficha.nivel}`;
-});
-$('adm-fadiga').addEventListener('click', () => {
-  ficha.fadiga = 0; salvarFicha(); desenharFicha(); $('adm-recado').textContent = 'Fadiga zerada.';
-});
-$('adm-xp1000').addEventListener('click', () => {
-  ganharXp(1000); salvarFicha(); desenharFicha(); $('adm-recado').textContent = `+1000 de XP. Nível ${ficha.nivel}`;
-});
-$('adm-item').addEventListener('click', () => {
-  peloAdmin = true; $('admin').hidden = true; $('adm-recado').textContent = '';
-  $('premio').hidden = false; sortearItem(); salvarFicha(); desenharFicha();
-});
 $('so-ok').addEventListener('click', () => {
   revelando = false; $('sorteio').hidden = true; $('escolha').hidden = false; $('premio').hidden = true;
   desenharMissoes();
-  if (peloAdmin) { peloAdmin = false; $('admin').hidden = false; }
 });
 document.querySelectorAll('[data-premio]').forEach(b => b.addEventListener('click', () => {
   const { dia } = agoraBrasilia();
@@ -1904,6 +1905,9 @@ function amLinha(j, ...acoes){
   const li = document.createElement('li'), div = document.createElement('div'), nome = document.createElement('b'), info = document.createElement('small');
   nome.textContent = j.nome; info.textContent = `Nível ${j.nivel} · ID ${formatarId(j.id_num)}`;
   div.append(nome, info); li.append(div);
+  div.tabIndex = 0; div.setAttribute('role', 'button'); // abre o perfil do jogador
+  div.addEventListener('click', () => abrirPerfilJogador(j.id_num, 'Amigos'));
+  div.addEventListener('keydown', e => { if (e.key === 'Enter') abrirPerfilJogador(j.id_num, 'Amigos'); });
   for (const [texto, fazer, confirmar] of acoes) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
     b.addEventListener('click', () => {
@@ -1975,6 +1979,9 @@ async function desenharRanking(){
       nome.textContent = j.nome; info.textContent = `Nível ${j.nivel} · ID ${formatarId(j.id_num)}`;
       valor.className = 'rk-valor'; valor.textContent = `${Number(j.valor).toLocaleString('pt-BR')} ${UNIDADE[rankTipo]}`;
       div.append(nome, info); li.append(pos, div, valor);
+      li.tabIndex = 0; li.setAttribute('role', 'button'); // abre o perfil do jogador
+      li.addEventListener('click', () => abrirPerfilJogador(j.id_num, 'Ranking'));
+      li.addEventListener('keydown', e => { if (e.key === 'Enter') abrirPerfilJogador(j.id_num, 'Ranking'); });
       if (i && j.posicao - lista[i - 1].posicao > 1) { // minha posição fora do top 50
         const sep = document.createElement('li'); sep.className = 'rk-sep'; sep.textContent = '⋯';
         return [sep, li];
@@ -2021,6 +2028,60 @@ function desenharMolduras(){
   }));
 }
 desenharMolduras();
+// PERFIL DE OUTRO JOGADOR: aberto pelo ranking e pelos pedidos e amigos. Só mostra foto, banner, nome, ID, biografia, moldura e monstros.
+// Tudo que vem de outro jogador entra como texto; imagens só passam se forem data:image em base64.
+const IMAGEM_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+let pjId = 0, pjOrigem = 'Amigos';
+function abrirPerfilJogador(id, origem){
+  pjId = id; pjOrigem = origem;
+  document.querySelectorAll('.janela').forEach(j => j.hidden = j.dataset.aba !== 'Jogador');
+  document.querySelector('.janela[data-aba="Jogador"]').scrollTop = 0;
+  carregarPerfilJogador();
+}
+async function pjAcao(fn, aceitar){
+  let aviso = '';
+  try {
+    const r = await nuvemRpc(fn, aceitar === undefined ? { p_id:pjId } : { p_id:pjId, p_aceitar:aceitar });
+    if (fn === 'pedir_amizade') aviso = MSG_PEDIDO[r] || '';
+  } catch (e) { aviso = motivo(e); }
+  carregarPerfilJogador(aviso);
+}
+async function carregarPerfilJogador(aviso = ''){
+  $('pj-msg').textContent = aviso || 'Carregando…';
+  try {
+    const [p] = await nuvemRpc('ver_perfil', { p_id:pjId });
+    if (!p) return void ($('pj-msg').textContent = 'Jogador não encontrado.');
+    $('pj-nome').textContent = p.nome; $('pj-id').textContent = `ID ${formatarId(p.id_num)}`;
+    $('pj-bio').textContent = p.bio || 'Este jogador ainda não escreveu uma biografia.'; $('pj-bio').className = p.bio ? '' : 'vazia';
+    const foto = IMAGEM_OK.test(p.foto || ''), banner = IMAGEM_OK.test(p.banner || '');
+    $('pj-img').hidden = !foto; if (foto) $('pj-img').src = p.foto; else $('pj-img').removeAttribute('src');
+    $('pj-banner').style.backgroundImage = banner ? `url(${p.banner})` : '';
+    MOLDURAS[p.moldura] ? $('pj-foto').dataset.moldura = p.moldura : delete $('pj-foto').dataset.moldura;
+    $('pj-moldura-nome').textContent = MOLDURAS[p.moldura]?.nome || 'Nenhuma moldura em uso.';
+    const lista = [['Goblins', p.goblins], ['Lobos', p.lobos]];
+    $('pj-criaturas').replaceChildren(...[...lista, ['Total', p.goblins + p.lobos]].map(([n, v]) => {
+      const li = document.createElement('li'), nome = document.createElement('span'), num = document.createElement('b');
+      if (n === 'Total') li.className = 'total';
+      nome.textContent = n; num.textContent = v; li.append(nome, num); return li;
+    }));
+    const acoes = { nenhuma:[['Adicionar amigo', () => pjAcao('pedir_amizade')]],
+      recebido:[['Aceitar', () => pjAcao('responder_amizade', true)], ['Recusar', () => pjAcao('responder_amizade', false)]],
+      enviado:[['Cancelar pedido', () => pjAcao('remover_amizade'), true]], amigo:[['Remover amizade', () => pjAcao('remover_amizade'), true]], proprio:[] }[p.amizade] || [];
+    $('pj-acoes').replaceChildren(...acoes.map(([texto, fazer, confirmar]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
+      b.addEventListener('click', () => {
+        if (confirmar && !b.dataset.certeza) { // primeiro toque pede confirmação
+          b.dataset.certeza = '1'; b.textContent = 'Confirmar?';
+          return void setTimeout(() => { delete b.dataset.certeza; b.textContent = texto; }, 3000);
+        }
+        fazer();
+      });
+      return b;
+    }));
+    $('pj-msg').textContent = aviso;
+  } catch (e) { $('pj-msg').textContent = motivo(e); }
+}
+$('pj-voltar').addEventListener('click', () => document.querySelector(pjOrigem === 'Ranking' ? '#rank-btn' : 'nav [data-ir="Amigos"]').click());
 // EVENTO DE 7 DIAS: uma recompensa por dia, de 8 a 15 de dezembro (datas de Brasília).
 // O dia N libera na sua data e pode ser coletado até o fim do evento. As coletas ficam salvas à parte da ficha.
 const EVENTO = {
