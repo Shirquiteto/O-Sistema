@@ -526,6 +526,44 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 #rk-lista li.p2 .rk-pos{color:#d5dde8;font-size:1.15rem}
 #rk-lista li.p3 .rk-pos{color:#d9945a;font-size:1.1rem}
 #rk-lista li.rk-sep{justify-content:center;padding:2px;border:0;color:#9fc0e6}
+
+/* evento de 7 dias */
+#ev-nav{position:relative}
+#ev-ponto{position:absolute;top:8px;right:34px;width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d}
+#ev-ponto[hidden],#ev-nav[hidden]{display:none}
+.janela[data-aba="Evento"]{display:flex;flex-direction:column;gap:12px}
+.janela[data-aba="Evento"][hidden]{display:none}
+#ev-titulo,#ev-nota{margin:0;text-align:center;color:var(--hi)}
+#ev-nota{font-size:.9rem;color:#9fc0e6}
+#ev-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev-dia{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 10px;text-align:center;background:#031030;border:1.5px solid #0b5cff88;border-radius:8px}
+.ev-dia:last-child{grid-column:1/-1}
+.ev-dia small{color:#9fc0e6;letter-spacing:.06em}
+.ev-dia b{flex:1;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff;overflow-wrap:anywhere}
+.ev-dia button{padding:8px 4px;font:600 .9rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
+.ev-dia button:disabled{cursor:default;color:#8aa6c8;background:#031030;border-color:#0b5cff55}
+.ev-dia.disponivel{border-color:#ffd76a;box-shadow:0 0 14px #ffd76a66}
+.ev-dia.disponivel button{color:#1a1200;background:#ffd76a;border-color:#ffd76a}
+.ev-dia.coletado{opacity:.6}
+.ev-dia.perdido{opacity:.5;border-color:#ff4d4d66}
+
+/* aviso de morte (antes do tutorial): tela vermelha em glitch */
+#glitch-aviso{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:28px;overflow:hidden;text-align:center;color:#ffd9d9;background:radial-gradient(ellipse at center,#4a0008 0,#1a0004 60%,#080001 100%);animation:clarao-vermelho 3.4s steps(1) infinite}
+#glitch-aviso[hidden]{display:none}
+#glitch-aviso::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000066 3px 4px)}
+#glitch-aviso::after{content:"";position:absolute;left:0;right:0;top:-20%;height:18%;pointer-events:none;background:linear-gradient(#ff2a4a00,#ff2a4a40,#ff2a4a00);animation:varredura 3.2s linear infinite}
+#glitch-aviso>div{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;max-width:340px;font-size:1.1rem;line-height:1.45}
+#glitch-aviso h2{position:relative;margin:0;font-size:2.6rem;letter-spacing:.16em;color:#ff3b4e;text-shadow:0 0 16px #ff1a35;animation:tremer .9s steps(1) infinite}
+#glitch-aviso h2::before,#glitch-aviso h2::after{content:attr(data-texto);position:absolute;inset:0;text-shadow:none;opacity:.85}
+#glitch-aviso h2::before{color:#ffb3bd;animation:fatia .7s steps(1) infinite}
+#glitch-aviso h2::after{color:#8a0017;animation:fatia .55s steps(1) infinite reverse}
+#glitch-aviso p{margin:0}
+#glitch-aviso strong{color:#fff;text-shadow:0 0 10px #ff1a35}
+#glitch-aviso button{align-self:center;margin-top:6px;padding:12px 40px;font:700 1.05rem "Exo 2",system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#5a0010;border:1.5px solid #ff3b4e;border-radius:6px;box-shadow:0 0 14px #ff1a3566;cursor:pointer;transition:opacity 1s}
+#glitch-aviso button:disabled{opacity:.25;cursor:default}
+@keyframes varredura{to{top:110%}}
+@keyframes clarao-vermelho{0%,92%{filter:none}93%{filter:brightness(1.7)}95%{filter:none}96%{filter:brightness(1.35) hue-rotate(-12deg)}98%{filter:none}}
+@media (prefers-reduced-motion:reduce){#glitch-aviso,#glitch-aviso::after,#glitch-aviso h2{animation:none}#glitch-aviso h2::before,#glitch-aviso h2::after{display:none}}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -557,7 +595,7 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <p id="s-extras" hidden></p>
         <p id="pontos" aria-live="polite" hidden></p>
       </div>
-      <nav aria-label="Menu"><button type="button" data-ir="Inventário"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-10 12-10s12 3 12 10v24H12zM18 9V5h12v4M12 28h24M18 28v6M30 28v6"/></svg><span>INVENTÁRIO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Missões"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h24v30c0 3-2 5-5 5H13c-3 0-5-2-5-5v-3h20M14 7c-3 0-4 2-4 5h4v22M20 15h12M20 22h12M20 29h12"/></svg><span>MISSÕES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Equipar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 10-7 16-16 19-9-3-16-9-16-19V11zM24 13v22M16 22h16"/></svg><span>EQUIPAMENTO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Habilidades"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7.5L12 42l3-14L5 19l13.5-1.5z"/></svg><span>HABILIDADES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Loja"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-3 24H11zM17 22v-9c0-4 3-7 7-7s7 3 7 7v9"/></svg><span>LOJA</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Dungeon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43V22C8 12 15 5 24 5s16 7 16 17v21zM16 43V24c0-5 4-9 8-9s8 4 8 9v19M24 15v28"/></svg><span>DUNGEON</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Amigos"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="7"/><path d="M4 41c0-8 6-13 14-13s14 5 14 13M34 11a6 6 0 010 12M38 29c4 2 6 6 6 12"/></svg><span>AMIGOS</span><i aria-hidden="true">›</i></button></nav>
+      <nav aria-label="Menu"><button type="button" data-ir="Inventário"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-7 5-10 12-10s12 3 12 10v24H12zM18 9V5h12v4M12 28h24M18 28v6M30 28v6"/></svg><span>INVENTÁRIO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Missões"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h24v30c0 3-2 5-5 5H13c-3 0-5-2-5-5v-3h20M14 7c-3 0-4 2-4 5h4v22M20 15h12M20 22h12M20 29h12"/></svg><span>MISSÕES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Equipar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 10-7 16-16 19-9-3-16-9-16-19V11zM24 13v22M16 22h16"/></svg><span>EQUIPAMENTO</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Habilidades"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 3 14-12-7.5L12 42l3-14L5 19l13.5-1.5z"/></svg><span>HABILIDADES</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Loja"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32l-3 24H11zM17 22v-9c0-4 3-7 7-7s7 3 7 7v9"/></svg><span>LOJA</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Dungeon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43V22C8 12 15 5 24 5s16 7 16 17v21zM16 43V24c0-5 4-9 8-9s8 4 8 9v19M24 15v28"/></svg><span>DUNGEON</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Amigos"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="16" r="7"/><path d="M4 41c0-8 6-13 14-13s14 5 14 13M34 11a6 6 0 010 12M38 29c4 2 6 6 6 12"/></svg><span>AMIGOS</span><i aria-hidden="true">›</i></button><button type="button" data-ir="Evento" id="ev-nav"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM6 14h36v6H6zM24 14v28M24 14c-3-7-12-8-12-3s9 3 12 3zM24 14c3-7 12-8 12-3s-9 3-12 3z"/></svg><span>EVENTO</span><b id="ev-ponto" hidden></b><i aria-hidden="true">›</i></button></nav>
       <button id="adm-abrir" type="button">Administrador (teste)</button>
       <button id="recomecar" type="button">Recomeçar do início (teste)</button>
     </section>
@@ -616,6 +654,13 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <p id="rk-msg" aria-live="polite"></p>
         <ol id="rk-lista"></ol>
       </div>
+    </section>
+    <section class="janela" data-aba="Evento" hidden>
+      <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
+      <h1>EVENTO</h1>
+      <p id="ev-titulo"></p>
+      <div id="ev-grade"></div>
+      <p id="ev-nota"></p>
     </section>
     <section class="janela" data-aba="Habilidades" hidden>
       <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
@@ -812,6 +857,15 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <button type="button" id="d-fechar">Fechar</button>
       </div>
     </div>
+    <div id="glitch-aviso" role="alertdialog" aria-modal="true" aria-labelledby="ga-titulo" hidden>
+      <div>
+        <h2 id="ga-titulo" data-texto="AVISO">AVISO</h2>
+        <p>Se você <strong>morrer</strong>, todo o seu progresso será <strong>perdido</strong>.</p>
+        <p>Nível, itens, ouro e missões serão apagados, e você recomeçará do zero. Não existe volta.</p>
+        <p>Fuja do combate antes que seja tarde.</p>
+        <button type="button" id="ga-ok" disabled>Entendi</button>
+      </div>
+    </div>
     <div id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tu-titulo" hidden>
       <div>
         <small id="tu-passo"></small>
@@ -992,7 +1046,14 @@ $('tu-avancar').addEventListener('click', () => {
 });
 function abrirTutorial(){
   try { if (localStorage.getItem('tutorial')) return; } catch {}
-  passo = 0; $('tutorial').hidden = false; mostrarPasso();
+  mostrarAvisoMorte(() => { passo = 0; $('tutorial').hidden = false; mostrarPasso(); });
+}
+// tela vermelha em glitch: avisa que morrer apaga tudo; o botão libera depois de alguns segundos de leitura
+function mostrarAvisoMorte(depois){
+  const tela = $('glitch-aviso'), ok = $('ga-ok');
+  tela.hidden = false; ok.disabled = true;
+  setTimeout(() => ok.disabled = false, 2500);
+  ok.onclick = () => { tela.hidden = true; depois(); };
 }
 function abrirMenu(){
   const menu = $('sistema');
@@ -1012,7 +1073,7 @@ document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', 
 }));
 // CONTA E SAVE NA NUVEM (Supabase, só com fetch). Sem conta ou sem internet, o jogo segue salvando no aparelho.
 const NUVEM = { url:'https://ypskhywkucnlfkvypelp.supabase.co', chave:'sb_publishable_rOtttATBybrvyozSquS3Fw_IiC6HuCD' }; // chave pública: a segurança está nas regras da tabela
-const CHAVES_SAVE = ['iniciado', 'nomeJogador', 'missoes', 'ficha', 'foto', 'banner', 'bio', 'tutorial', 'historico', 'avatar'];
+const CHAVES_SAVE = ['iniciado', 'nomeJogador', 'missoes', 'ficha', 'foto', 'banner', 'bio', 'tutorial', 'historico', 'avatar', 'evento'];
 const lerLocal = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const gravarLocal = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 let sessao = null;
@@ -1914,6 +1975,61 @@ document.querySelectorAll('[data-rank]').forEach(b => b.addEventListener('click'
 }));
 $('rank-btn').addEventListener('click', desenharRanking);
 setInterval(() => { if (!document.querySelector('[data-aba="Ranking"]').hidden && !document.hidden) desenharRanking(); }, 30000);
+// EVENTO DE 7 DIAS: uma recompensa por dia, de 8 a 15 de dezembro (datas de Brasília).
+// O dia N libera na sua data e pode ser coletado até o fim do evento. As coletas ficam salvas à parte da ficha.
+const EVENTO = {
+  nome:'Evento de 7 Dias', inicio:'2026-12-08', fim:'2026-12-15',
+  recompensas:[
+    { ouro:20 }, { xp:100 }, { ouro:25 }, { itens:{ vidamenor:1 } },
+    { xp:100 }, { ouro:30 }, { itens:{ vidamenor:1, elixir:1 } }
+  ]
+};
+let eventoFeitos = [];
+try { const e = JSON.parse(localStorage.getItem('evento')); if (Array.isArray(e)) eventoFeitos = e; } catch {}
+const dataDoDia = n => new Date(Date.parse(EVENTO.inicio + 'T00:00:00Z') + (n - 1) * 864e5).toISOString().slice(0, 10);
+const dataCurta = iso => iso.slice(8) + '/' + iso.slice(5, 7);
+const textoRecompensa = r => [r.ouro && `${r.ouro} de ouro`, r.xp && `${r.xp} de XP`,
+  ...Object.entries(r.itens || {}).map(([k, q]) => `${q > 1 ? q + ' ' : ''}${ITENS[k].nome}`)].filter(Boolean).join(' + ');
+// estado de cada dia: coletado, disponivel, bloqueado (ainda não chegou) ou perdido (evento acabou)
+function estadoDoDia(n, hoje){
+  if (eventoFeitos.includes(n)) return 'coletado';
+  if (hoje > EVENTO.fim) return 'perdido';
+  return dataDoDia(n) > hoje ? 'bloqueado' : 'disponivel';
+}
+function coletarEvento(n){
+  const { dia } = agoraBrasilia();
+  if (estadoDoDia(n, dia) !== 'disponivel') return;
+  const r = EVENTO.recompensas[n - 1];
+  eventoFeitos.push(n);
+  try { localStorage.setItem('evento', JSON.stringify(eventoFeitos)); } catch {}
+  if (r.ouro) ficha.ouro += r.ouro;
+  for (const [k, q] of Object.entries(r.itens || {})) ficha.mochila[k] = (ficha.mochila[k] || 0) + q;
+  if (r.xp) ganharXp(r.xp);
+  salvarFicha(); desenharFicha(); desenharEvento();
+  avisar(`Evento, dia ${n}: +${textoRecompensa(r)}`);
+}
+function desenharEvento(){
+  const { dia } = agoraBrasilia(), acabou = dia > EVENTO.fim;
+  $('ev-nav').hidden = acabou; // depois do fim, o botão some
+  $('ev-titulo').textContent = `${EVENTO.nome} · ${dataCurta(EVENTO.inicio)} a ${dataCurta(EVENTO.fim)}`;
+  const estados = EVENTO.recompensas.map((_, i) => estadoDoDia(i + 1, dia));
+  $('ev-ponto').hidden = !estados.includes('disponivel');
+  $('ev-grade').replaceChildren(...EVENTO.recompensas.map((r, i) => {
+    const n = i + 1, est = estados[i], card = document.createElement('div'), b = document.createElement('button');
+    card.className = 'ev-dia ' + est;
+    card.innerHTML = `<small>DIA ${n} · ${dataCurta(dataDoDia(n))}</small><b>${textoRecompensa(r)}</b>`;
+    b.type = 'button';
+    b.textContent = { coletado:'Coletado ✓', disponivel:'Coletar', bloqueado:`Libera em ${dataCurta(dataDoDia(n))}`, perdido:'Perdido' }[est];
+    b.disabled = est !== 'disponivel';
+    b.addEventListener('click', () => coletarEvento(n));
+    card.append(b);
+    return card;
+  }));
+  $('ev-nota').textContent = acabou ? 'O evento terminou.' : `Cada recompensa pode ser coletada até o fim do dia ${dataCurta(EVENTO.fim)}.`;
+}
+$('ev-nav').addEventListener('click', desenharEvento);
+setInterval(desenharEvento, 30000);
+desenharEvento();
 // PERSONAGEM em vetor: corpo branco + camadas de calça, camiseta e cabelo
 const PELE = '#fdfdfd', TRACO = '#1b2333';
 const p = (d, cor, extra = '') => `<path d="${d}" fill="${cor}" stroke="${TRACO}" stroke-width="2.5" stroke-linejoin="round" ${extra}/>`;
@@ -2408,7 +2524,7 @@ function desenharHabilidades(){
 }
 function verificarHabilidade(){
   if (morto || $('sistema').hidden || ficha.batalha || !$('hab-escolha').hidden) return;
-  if (['chamado', 'portal', 'premio', 'novo-titulo', 'tutorial', 'dg-tutorial', 'perigo', 'cena', 'criador', 'conta'].some(id => $(id) && !$(id).hidden)) return;
+  if (['chamado', 'portal', 'premio', 'novo-titulo', 'tutorial', 'dg-tutorial', 'perigo', 'cena', 'criador', 'conta', 'glitch-aviso'].some(id => $(id) && !$(id).hidden)) return;
   const marco = proximoMarco();
   if (ficha.nivel < marco) return;
   ficha.habilidades ||= []; ficha.habFeitos ||= []; ficha.habOpcoes ||= {};
