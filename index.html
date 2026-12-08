@@ -1011,8 +1011,8 @@ const LEET = { '0':'o', '1':'i', '3':'e', '4':'a', '5':'s', '7':'t', '8':'b', '$
 const normalizarTexto = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[01345678$@!]/g, c => LEET[c] ?? c).replace(/[^a-z]+/g, ' ');
 const repetidas = w => w.replace(/./g, '$&+');
-const REGEX_CONTEM = ['caralho', 'karalho', 'buceta', 'bucetinha', 'punheta', 'arrombado', 'arrombada', 'filhodaputa', 'cuzao', 'merda', 'porra', 'fodase', 'xoxota', 'xereca', 'piroca', 'fdp', 'putaria', 'putinha', 'vagabundo', 'vagabunda', 'estupr', 'nazista', 'hitler', 'crioulo', 'retardado', 'mongoloide', 'fuck', 'asshole', 'faggot', 'nigger', 'nigga', 'bitch', 'xvideos', 'pornhub'].map(w => new RegExp(repetidas(w)));
-const REGEX_PALAVRA = ['puta', 'puto', 'vadia', 'viado', 'viadinho', 'bicha', 'traveco', 'sapatao', 'cu', 'cuzinho', 'cacete', 'bosta', 'corno', 'vsf', 'vtnc', 'tnc', 'pqp', 'krl', 'otario', 'idiota', 'imbecil', 'babaca', 'nazi', 'sexo', 'porn', 'porno', 'shit', 'cunt', 'dick', 'cock', 'whore', 'slut', 'rape'].map(w => new RegExp('^' + repetidas(w) + '$'));
+const REGEX_CONTEM = ['caralho', 'karalho', 'buceta', 'bucetinha', 'punheta', 'arrombado', 'arrombada', 'filhodaputa', 'cuzao', 'merda', 'porra', 'fodase', 'xoxota', 'xereca', 'piroca', 'fdp', 'putaria', 'putinha', 'vagabundo', 'vagabunda', 'estupr', 'nazista', 'hitler', 'crioulo', 'retardado', 'mongoloide', 'fuck', 'asshole', 'faggot', 'nigger', 'nigga', 'bitch', 'xvideos', 'pornhub', 'pintoereto', 'pintoduro', 'pintudo'].map(w => new RegExp(repetidas(w)));
+const REGEX_PALAVRA = ['puta', 'puto', 'vadia', 'viado', 'viadinho', 'bicha', 'traveco', 'sapatao', 'cu', 'cuzinho', 'cacete', 'bosta', 'corno', 'vsf', 'vtnc', 'tnc', 'pqp', 'krl', 'otario', 'idiota', 'imbecil', 'babaca', 'nazi', 'sexo', 'porn', 'porno', 'ereto', 'shit', 'cunt', 'dick', 'cock', 'whore', 'slut', 'rape'].map(w => new RegExp('^' + repetidas(w) + '$'));
 function improprio(texto){
   const n = normalizarTexto(texto), junto = n.replace(/ /g, '');
   return REGEX_CONTEM.some(r => r.test(junto)) || n.split(' ').some(p => p && REGEX_PALAVRA.some(r => r.test(p)));
