@@ -167,8 +167,8 @@ body,#menu{background:#030b17}
 #avatar{position:relative;display:grid;place-items:center;width:96px;height:96px;overflow:hidden;border:2.5px solid var(--hi);border-radius:50%;background:#050f20;box-shadow:0 0 16px var(--glow),inset 0 0 14px #2f8fff66;font-size:2.4rem;cursor:pointer}
 #avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #avatar{padding:0;color:var(--hi);font-family:inherit}
-#sino{position:absolute;top:4px;right:4px;z-index:1;width:42px;height:42px;display:grid;place-items:center;padding:0;background:#050f20;border:1.5px solid var(--glow);border-radius:50%;box-shadow:0 0 10px var(--glow);cursor:pointer}
-#sino svg{width:24px;height:24px;fill:none;stroke:var(--hi);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#sino,#rank-btn{position:absolute;top:4px;right:4px;z-index:1;width:42px;height:42px;display:grid;place-items:center;padding:0;background:#050f20;border:1.5px solid var(--glow);border-radius:50%;box-shadow:0 0 10px var(--glow);cursor:pointer}
+#sino svg,#rank-btn svg{width:24px;height:24px;fill:none;stroke:var(--hi);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 #sino-ponto{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d}
 #sino-ponto[hidden]{display:none}
 #hab-escolha{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:24px;background:#000d;animation:surgir .25s backwards}
@@ -505,6 +505,27 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
 .janela[data-aba="Amigos"] li small{color:#9fc0e6}
 .janela[data-aba="Amigos"] #am-form button,.janela[data-aba="Amigos"] li button,#am-copiar,#am-sem button{flex:none;padding:8px 12px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
 #am-copiar{padding:4px 10px;font-size:.85rem;margin-left:6px}
+
+/* ranking */
+#rank-btn{right:auto;left:4px}
+.sub.dois{grid-template-columns:1fr 1fr}
+.janela[data-aba="Ranking"]{display:flex;flex-direction:column;gap:12px}
+.janela[data-aba="Ranking"][hidden]{display:none}
+#rk-com,#rk-sem{display:flex;flex-direction:column;gap:12px}
+#rk-com[hidden],#rk-sem[hidden]{display:none}
+#rk-msg,#rk-sem p{margin:0;color:var(--hi)}
+#rk-msg:empty{display:none}
+#rk-lista{list-style:none;margin:0;padding:0}
+#rk-lista li{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #0b5cff55}
+#rk-lista li div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+#rk-lista small{color:#9fc0e6}
+.rk-pos{flex:none;min-width:2.2ch;font-weight:700;text-align:center;color:#9fc0e6}
+.rk-valor{flex:none;font-weight:700;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+#rk-lista li.eu{background:#0b5cff2e;border-radius:6px}
+#rk-lista li.p1 .rk-pos{color:#ffd76a;font-size:1.25rem}
+#rk-lista li.p2 .rk-pos{color:#d5dde8;font-size:1.15rem}
+#rk-lista li.p3 .rk-pos{color:#d9945a;font-size:1.1rem}
+#rk-lista li.rk-sep{justify-content:center;padding:2px;border:0;color:#9fc0e6}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -516,6 +537,7 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
     <section class="janela" data-aba="Status">
       <div class="topo-menu">
         <svg viewBox="0 0 400 120" aria-hidden="true"><path d="M0 62h130l14-8M0 78h50l8-8h28M62 78h70l10 12h12M400 62H270l-14-8M400 78h-50l-8-8h-28M338 78h-70l-10 12h-12M150 20a64 64 0 0 0 0 80M250 20a64 64 0 0 1 0 80"/></svg>
+        <button type="button" id="rank-btn" data-ir="Ranking" aria-label="Ranking"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20v12a10 10 0 0 1-20 0zM14 12H7c0 7 3 11 8 12M34 12h7c0 7-3 11-8 12M24 30v7M16 41h16M19 37h10"/></svg></button>
         <button type="button" id="sino" aria-label="Notificações"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v4M12 33c3-3 4-7 4-12a8 8 0 0 1 16 0c0 5 1 9 4 12ZM20 38a4 4 0 0 0 8 0"/></svg><i id="sino-ponto" hidden></i></button>
         <button type="button" id="avatar" aria-label="Escolher foto"><span>+</span><img id="foto" alt="" hidden></button>
       </div>
@@ -577,6 +599,22 @@ nav i{margin-left:auto;font-style:normal;font-size:1.6rem}
         <h2>Amigos</h2>
         <p id="am-vazio">Você ainda não tem amigos. Peça o ID de alguém e adicione acima.</p>
         <ul id="am-amigos"></ul>
+      </div>
+    </section>
+    <section class="janela" data-aba="Ranking" hidden>
+      <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
+      <h1>RANKING</h1>
+      <div id="rk-sem" hidden>
+        <p>Entre em uma conta para ver o ranking e aparecer nele.</p>
+        <button type="button" data-ir="Perfil">Ir ao Perfil</button>
+      </div>
+      <div id="rk-com">
+        <div class="sub dois">
+          <button type="button" data-rank="xp" aria-pressed="true">Mais XP</button>
+          <button type="button" data-rank="ouro" aria-pressed="false">Mais ouro</button>
+        </div>
+        <p id="rk-msg" aria-live="polite"></p>
+        <ol id="rk-lista"></ol>
       </div>
     </section>
     <section class="janela" data-aba="Habilidades" hidden>
@@ -1072,9 +1110,9 @@ const formatarId = n => String(n).padStart(5, '0');
 const mostrarId = n => { $('pf-id').value = n ? formatarId(n) : '00000'; };
 let perfilEnviado = '';
 async function registrarPerfil(){
-  const nome = lerLocal('nomeJogador') || 'Jogador', nivel = ficha.nivel || 1, marca = `${nome}|${nivel}|${sessao?.uid}`;
+  const nome = lerLocal('nomeJogador') || 'Jogador', nivel = ficha.nivel || 1, xp = xpTotal(), ouro = ficha.ouro || 0, marca = `${nome}|${nivel}|${xp}|${ouro}|${sessao?.uid}`;
   if (marca === perfilEnviado) return;
-  const [p] = await nuvemRpc('meu_perfil', { p_nome:nome, p_nivel:nivel });
+  const [p] = await nuvemRpc('meu_perfil', { p_nome:nome, p_nivel:nivel, p_xp:xp, p_ouro:ouro });
   perfilEnviado = marca; gravarLocal('idJogador', p.id_num); mostrarId(p.id_num);
 }
 const nivelDe = dados => { try { return JSON.parse(dados.ficha).nivel || 1; } catch { return 1; } };
@@ -1240,6 +1278,7 @@ function danos(){
 // Agilidade: quem tiver mais ataca primeiro (empate: o jogador)
 const jogadorComeca = agiInimigo => valorAtr(1) + (ficha.batalha?.buffs?.agi?.v || 0) >= agiInimigo;
 const xpPara = nivel => XP_BASE + 20 * (nivel - 1); // +20 por nível
+const xpTotal = () => { const n = ficha.nivel - 1; return XP_BASE * n + 10 * n * (n - 1) + ficha.xp; }; // soma de todos os níveis já vencidos + XP atual
 const XP_MISSAO = 20; // cada missão marcada, uma vez por dia
 const XP_DIARIA = { E:100, D:150, C:200, B:300, A:400, S:400 }; // missão diária completa
 function ganharXp(valor){
@@ -1839,6 +1878,42 @@ $('am-copiar').addEventListener('click', () => {
 });
 document.querySelector('nav [data-ir="Amigos"]').addEventListener('click', desenharAmigos);
 setInterval(() => { if (!document.querySelector('[data-aba="Amigos"]').hidden && !document.hidden) desenharAmigos(); }, 20000);
+// RANKING: top 50 por XP total e por ouro (precisa de conta). Nomes de outros jogadores entram só como texto.
+let rankTipo = 'xp', rankSeq = 0;
+const UNIDADE = { xp:'XP', ouro:'ouro' };
+async function desenharRanking(){
+  const logado = !!sessao, seq = ++rankSeq;
+  $('rk-sem').hidden = logado; $('rk-com').hidden = !logado;
+  if (!logado) return;
+  $('rk-msg').textContent = 'Carregando…';
+  try {
+    await registrarPerfil().catch(() => {}); // atualiza meus números antes de buscar
+    const lista = await nuvemRpc('ranking', { p_tipo:rankTipo });
+    if (seq !== rankSeq) return; // o jogador trocou de aba enquanto carregava
+    $('rk-msg').textContent = lista.length ? '' : 'Ainda não há jogadores no ranking.';
+    $('rk-lista').replaceChildren(...lista.flatMap((j, i) => {
+      const li = document.createElement('li'), pos = document.createElement('span'), div = document.createElement('div'),
+            nome = document.createElement('b'), info = document.createElement('small'), valor = document.createElement('span');
+      li.className = (j.eu ? 'eu ' : '') + (j.posicao <= 3 ? 'p' + j.posicao : '');
+      pos.className = 'rk-pos'; pos.textContent = j.posicao;
+      nome.textContent = j.nome; info.textContent = `Nível ${j.nivel} · ID ${formatarId(j.id_num)}`;
+      valor.className = 'rk-valor'; valor.textContent = `${Number(j.valor).toLocaleString('pt-BR')} ${UNIDADE[rankTipo]}`;
+      div.append(nome, info); li.append(pos, div, valor);
+      if (i && j.posicao - lista[i - 1].posicao > 1) { // minha posição fora do top 50
+        const sep = document.createElement('li'); sep.className = 'rk-sep'; sep.textContent = '⋯';
+        return [sep, li];
+      }
+      return [li];
+    }));
+  } catch (e) { if (seq === rankSeq) $('rk-msg').textContent = motivo(e); }
+}
+document.querySelectorAll('[data-rank]').forEach(b => b.addEventListener('click', () => {
+  rankTipo = b.dataset.rank;
+  document.querySelectorAll('[data-rank]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  desenharRanking();
+}));
+$('rank-btn').addEventListener('click', desenharRanking);
+setInterval(() => { if (!document.querySelector('[data-aba="Ranking"]').hidden && !document.hidden) desenharRanking(); }, 30000);
 // PERSONAGEM em vetor: corpo branco + camadas de calça, camiseta e cabelo
 const PELE = '#fdfdfd', TRACO = '#1b2333';
 const p = (d, cor, extra = '') => `<path d="${d}" fill="${cor}" stroke="${TRACO}" stroke-width="2.5" stroke-linejoin="round" ${extra}/>`;
