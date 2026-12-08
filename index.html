@@ -2590,7 +2590,7 @@ function desenharBatalha(){
     const el = document.createElement('button'); el.type = 'button';
     // quem caiu agora só apaga depois da animação
     el.disabled = i.hp <= 0 && !fx.some(f => f.i === n); el.setAttribute('aria-pressed', n === b.alvo);
-    el.innerHTML = `<div class="hp"><i style="width:${Math.max(0, i.hp) / i.hpMax * 100}%"></i><small>${Math.max(0, i.hp)}/${i.hpMax}</small></div>${MONSTRO(i, i.hp > 0 || fx.length ? 'parado' : 'ferido')}<span class="${corNivel(dgAtual())}">${i.nome}${i.veneno ? ' ☠' : ''}${b.buffs?.marca?.alvo === n ? ' ◎' : ''}</span>`;
+    el.innerHTML = `<div class="hp"><i style="width:${Math.max(0, i.hp) / i.hpMax * 100}%"></i><small>${Math.max(0, i.hp)}/${i.hpMax}</small></div>${MONSTRO(i, i.hp > 0 || fx.some(f => f.i === n && !f.feito) ? 'parado' : 'ferido')}<span class="${corNivel(dgAtual())}">${i.nome}${i.veneno ? ' ☠' : ''}${b.buffs?.marca?.alvo === n ? ' ◎' : ''}</span>`;
     el.addEventListener('click', () => { b.alvo = n; desenharBatalha(); });
     return el;
   }));
@@ -2657,11 +2657,12 @@ function animar(){
   travar(true);
   fx.forEach((f, ordem) => setTimeout(() => {
     const card = $('c-inimigos').children[f.i];
+    f.feito = true;
     if (!card) return;
     card.querySelector('.goblin').outerHTML = MONSTRO(ficha.batalha.inimigos[f.i], f.pose);
     if (f.pose === 'ferido') numero(card, `-${f.dano}`, f.veneno ? 'veneno' : '');
     else { numero($('c-jogador'), f.texto || `-${f.dano}`, 'jogador'); if (f.dano) { $('c-jogador').classList.add('levou'); setTimeout(() => $('c-jogador').classList.remove('levou'), 450); } }
-    setTimeout(() => card.querySelector('.goblin')?.replaceWith(document.createRange().createContextualFragment(MONSTRO(ficha.batalha.inimigos[f.i], 'parado'))), 550);
+    setTimeout(() => card.querySelector('.goblin')?.replaceWith(document.createRange().createContextualFragment(MONSTRO(ficha.batalha.inimigos[f.i], ficha.batalha.inimigos[f.i].hp > 0 ? 'parado' : 'ferido'))), 550); // quem morreu continua caído
   }, ordem * 700));
   setTimeout(() => { fx = []; travar(false); desenharBatalha(); }, fx.length * 700 + 300);
 }
