@@ -1693,6 +1693,7 @@ const bonus = i => Object.entries(ITENS).reduce((t, [k, it]) => t + (equipado(k)
 // preços provisórios, em ouro
 const PRECOS = { cura:5, exp:8, presa:15, colar:25, adaga:40, capacete:12, calca:12, pedra:30, invertida:30, espada:20, vibora:60, chave:10, sabre:25, grimorio:90, anel:15, botas:20, botasagil:35, olho:35, luvas:35, vitalidade:80, mascara:75, vidamenor:8, elixir:12, fruta:40, furia:150, lagrima:200 };
 const OURO_MISSAO = 15;
+const BONUS_MISSOES_DIA = 3; // só as 3 primeiras missões concluídas no dia dão XP e ouro (excluir e recriar não reinicia a conta)
 const OURO_MISSAO_UMA = 2;   // cada missão marcada, uma vez por dia
 const BONUS_SEQUENCIA_MAX = 10; // +1 por dia seguido, a partir do 2º
 const VENDA_MATERIAL = { tecido:4, pele:6 }; // não se compram; vendem pelo valor cheio
@@ -1978,7 +1979,8 @@ function desenharMissoes(){
       const hoje = agoraBrasilia().dia;
       m.feita = caixa.checked ? hoje : null;
       if (ficha.xpHoje?.dia !== hoje) ficha.xpHoje = { dia:hoje, n:0 };
-      if (caixa.checked && m.xp !== hoje && ficha.xpHoje.n < MAXIMO) {
+      if (caixa.checked && m.xp !== hoje && ficha.xpHoje.n >= BONUS_MISSOES_DIA) avisar(`O bônus de XP e ouro de hoje já foi usado (${BONUS_MISSOES_DIA}/${BONUS_MISSOES_DIA}).`);
+      if (caixa.checked && m.xp !== hoje && ficha.xpHoje.n < BONUS_MISSOES_DIA) {
         m.xp = hoje; ficha.xpHoje.n++; ganharXp(XP_MISSAO); ficha.ouro += OURO_MISSAO_UMA; salvarFicha(); desenharFicha();
         avisar(`+${XP_MISSAO} de XP e +${OURO_MISSAO_UMA} de ouro`);
       }
@@ -1996,7 +1998,7 @@ function desenharMissoes(){
   }));
   const feitas = ativas ? missoes.filter(m => m.feita === dia).length : 0;
   $('premio').hidden = !revelando && !(ativas && feitas === missoes.length && ficha.premio !== dia && !$('sistema').hidden);
-  $('m-contagem').textContent = `Concluídas: ${feitas} / ${missoes.length}`;
+  $('m-contagem').textContent = `Concluídas: ${feitas} / ${missoes.length} · Bônus de XP e ouro: ${Math.min(ficha.xpHoje?.dia === dia ? ficha.xpHoje.n : 0, BONUS_MISSOES_DIA)} / ${BONUS_MISSOES_DIA}`;
   desenharSequencia(dia);
   const faltam = MINIMO - missoes.length;
   $('m-aviso').textContent = faltam > 0 ? `Adicione mais ${faltam} ${faltam > 1 ? 'missões' : 'missão'} para começar (mínimo ${MINIMO}).`
