@@ -656,6 +656,18 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
 /* aviso de kit na descrição do item */
 #detalhe #d-kit{margin:0;padding:10px 12px;border:1px solid currentColor;border-radius:6px;background:#031030;font-size:1.02rem;line-height:1.35;white-space:pre-line;text-align:left}
 #detalhe #d-kit[hidden]{display:none}
+
+/* monstros parados respiram; o lobo também balança o rabo. Cada inimigo começa num ponto diferente do movimento */
+.goblin.parado{transform-origin:50% 100%;animation:respirar 3.2s ease-in-out infinite}
+.goblin.parado .cauda{transform-box:fill-box;transform-origin:0 60%;animation:abanar 1.8s ease-in-out infinite}
+#c-inimigos button:nth-child(2) .goblin.parado{animation-delay:-1.1s}
+#c-inimigos button:nth-child(3) .goblin.parado{animation-delay:-2.2s}
+#c-inimigos button:nth-child(4) .goblin.parado{animation-delay:-.6s}
+#c-inimigos button:nth-child(5) .goblin.parado{animation-delay:-1.7s}
+#c-inimigos button:nth-child(6) .goblin.parado{animation-delay:-2.7s}
+@keyframes respirar{0%,100%{scale:1 1}50%{scale:1.025 1.05}}
+@keyframes abanar{0%,100%{rotate:-7deg}50%{rotate:9deg}}
+@media (prefers-reduced-motion:reduce){.goblin.parado,.goblin.parado .cauda{animation:none}}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -2567,14 +2579,14 @@ const GOBLIN = (() => {
     atacando: `<g transform="rotate(-9 60 100)">${perna('M52 98L36 112 28 128')}${perna('M68 98L82 110 88 128')}${tronco}${braco('M46 70L30 68 20 78')}${braco('M74 70L96 52 88 30')}${clava(88, 32, -55)}${cabeca(rostos.atacando)}</g><path d="M14 20Q40-4 76 6M10 38Q26 20 46 16" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`,
     ferido: `<g transform="rotate(16 60 110)">${perna('M52 98L50 116 40 126')}${perna('M68 98L80 112 94 118')}${tronco}${braco('M46 70L28 58 18 44')}${braco('M74 70L92 58 104 66')}${cabeca(rostos.ferido)}</g>${clava(108, 112, 105)}<path d="M18 62l-12-4M20 76L8 80M26 90l-10 10" stroke="#fff" stroke-width="3"/>`
   };
-  return pose => `<svg class="goblin" viewBox="0 0 120 136" aria-hidden="true">${poses[pose]}</svg>`;
+  return pose => `<svg class="goblin ${pose}" viewBox="0 0 120 136" aria-hidden="true">${poses[pose]}</svg>`;
 })();
 
 // lobos (de perfil, olhando para o jogador) e escolha da arte pelo nome do inimigo
 const LOBO = (() => {
   const P = '#7d8794', S = '#5b6573', C = '#c9d0d8', T = '#14181d';
   const pata = d => `<path d="${d}" fill="none" stroke="${S}" stroke-width="10" stroke-linecap="round"/>`;
-  const corpo = `<path d="M96 74Q122 62 116 98" fill="none" stroke="${P}" stroke-width="11" stroke-linecap="round"/><ellipse cx="66" cy="82" rx="36" ry="20" fill="${P}"/><path d="M40 66l-4-8 8 4 4-8 6 8 6-6 4 8 6-6 4 8Z" fill="${S}"/>`;
+  const corpo = `<path class="cauda" d="M96 74Q122 62 116 98" fill="none" stroke="${P}" stroke-width="11" stroke-linecap="round"/><ellipse cx="66" cy="82" rx="36" ry="20" fill="${P}"/><path d="M40 66l-4-8 8 4 4-8 6 8 6-6 4 8 6-6 4 8Z" fill="${S}"/>`;
   const cabeca = rosto => `<path d="M30 58L27 36 42 50ZM46 56L52 38 58 58Z" fill="${S}"/><ellipse cx="36" cy="70" rx="21" ry="16" fill="${P}"/><path d="M20 66L2 78 21 86Z" fill="${C}"/><circle cx="3" cy="77" r="3" fill="${T}"/>${rosto}`;
   const rostos = {
     parado: `<path d="M32 62l11 4" stroke="${T}" stroke-width="3"/><circle cx="38" cy="68" r="3.5" fill="#ffd400"/><path d="M8 82q10 4 20 0" fill="none" stroke="${T}" stroke-width="2.5"/>`,
@@ -2586,7 +2598,7 @@ const LOBO = (() => {
     atacando: `<g transform="rotate(-10 70 100)">${pata('M46 96L34 118')}${pata('M58 98L52 124')}${pata('M84 98L92 124')}${pata('M96 96L108 120')}${corpo}${cabeca(rostos.atacando)}</g><path d="M6 24Q34 4 64 14M2 44Q18 28 40 26" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`,
     ferido: `<g transform="rotate(14 66 104)">${pata('M46 96L30 106')}${pata('M58 98L50 112')}${pata('M84 98L96 112')}${pata('M96 96L112 106')}${corpo}${cabeca(rostos.ferido)}</g><path d="M104 40l12-4M100 54l14 2M96 66l12 6" stroke="#fff" stroke-width="3"/>`
   };
-  return pose => `<svg class="goblin" viewBox="0 0 120 136" aria-hidden="true">${poses[pose]}</svg>`;
+  return pose => `<svg class="goblin ${pose}" viewBox="0 0 120 136" aria-hidden="true">${poses[pose]}</svg>`;
 })();
 const MONSTRO = (i, pose) => (i.nome.startsWith('Lobo') ? LOBO : GOBLIN)(pose);
 // DUNGEON
