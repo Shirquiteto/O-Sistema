@@ -1527,7 +1527,8 @@ const bonusRaridade = () => extra(4, 10) * 0.005;   // Percepção, em pontos pe
 // Força soma no dano de cada arma; sem arma, o golpe causa 1
 function danos(){
   const armas = [ficha.slots.maoE, ficha.slots.maoD].filter(Boolean);
-  return armas.length ? armas.map(k => DANO[k] + extra(0, 5)) : [1];
+  const itens = somaItens('dano'); // anéis e afins somam em cada golpe
+  return armas.length ? armas.map(k => DANO[k] + extra(0, 5) + itens) : [1 + itens];
 }
 // Agilidade: quem tiver mais ataca primeiro (empate: o jogador)
 const jogadorComeca = agiInimigo => valorAtr(1) + (ficha.batalha?.buffs?.agi?.v || 0) >= agiInimigo;
@@ -1550,7 +1551,7 @@ const TIERS = {
   mitico:{ nome:'Mítico', chance:1.5, cor:'#ff4d4d' },
   secreto:{ nome:'Secreto', chance:.5, cor:'#ffffff' }
 };
-const TIER_DO_ITEM = { presa:'comum', colar:'comum', exp:'comum', cura:'incomum', adaga:'incomum', invertida:'incomum', espada:'comum', pedra:'incomum', capacete:'comum', calca:'comum', vibora:'raro', chave:'comum', sabre:'incomum', grimorio:'raro', anel:'comum', botas:'comum', botasagil:'incomum', olho:'incomum', luvas:'incomum', vitalidade:'raro', mascara:'raro', vidamenor:'comum', elixir:'incomum', fruta:'raro', furia:'lendario', lagrima:'lendario' };
+const TIER_DO_ITEM = { presa:'comum', colar:'comum', exp:'comum', cura:'incomum', adaga:'incomum', invertida:'incomum', espada:'comum', pedra:'raro', luvasmarcadas:'raro', anelflamejante:'raro', capacete:'comum', calca:'comum', vibora:'raro', chave:'comum', sabre:'incomum', grimorio:'raro', anel:'comum', botas:'comum', botasagil:'incomum', olho:'incomum', luvas:'incomum', vitalidade:'raro', mascara:'raro', vidamenor:'comum', elixir:'incomum', fruta:'raro', furia:'lendario', lagrima:'lendario' };
 const tierDe = k => TIERS[TIER_DO_ITEM[k] || 'comum']; // materiais não entram no sorteio: ficam sem tier próprio
 const selo = k => `<small class="tier" style="color:${tierDe(k).cor}">${tierDe(k).nome}</small>`;
 // sorteia o tier e depois um item dele; tiers ainda sem itens ficam de fora
@@ -1570,7 +1571,9 @@ const ITENS = {
   colar:{ nome:'Colar Escarlate', icone:'colar', efeito:'+2 em Inteligência', atributo:3, soma:2 },
   invertida:{ nome:'Adaga Invertida', icone:'adaga', efeito:'Arma de 5 de dano' },
   espada:{ nome:'Espada comum', icone:'espada', efeito:'Arma de 4 de dano' },
-  pedra:{ nome:'Pedra de Fogo', icone:'pedra', efeito:'+2 em Inteligência', atributo:3, soma:2 },
+  pedra:{ nome:'Pedra de Fogo', icone:'pedra', efeito:'+4 em Inteligência', atributo:3, soma:4 },
+  luvasmarcadas:{ nome:'Luvas marcadas', icone:'luvas', efeito:'+4 em Inteligência', atributo:3, soma:4 },
+  anelflamejante:{ nome:'Anel Flamejante', icone:'anel', efeito:'+4 de dano', dano:4 },
   capacete:{ nome:'Capacete Frágil', icone:'capacete', efeito:'-2 de dano recebido' },
   calca:{ nome:'Calça de Couro', icone:'calca', efeito:'-2 de dano recebido' },
   vibora:{ nome:'Presa de Víbora', icone:'espada', efeito:'Envenenamento fraco em inimigos' },
@@ -1625,7 +1628,9 @@ const DESC = {
   colar:'Colar de pedra vermelha que clareia a mente.',
   invertida:'Uma adaga de aparência incomum, ágil e letal.',
   espada:'Uma espada simples que cumpre seu trabalho.',
-  pedra:'Uma pedra quente que, de alguma forma, não machuca. Concede +2 em Inteligência.',
+  pedra:'Uma pedra quente que, de alguma forma, não machuca. Concede +4 em Inteligência.',
+  luvasmarcadas:'Um par de luvas com uma marca na palma, deixa habilidades mais fortes. +4 de inteligência',
+  anelflamejante:'Um anel com um cristal brilhante em seu topo, é atrativo e caro. +4 de dano',
   capacete:'Um capacete de ferro bem sofrido. Recebe -2 de dano de ataques.',
   calca:'Uma calça de couro comum, recebe -2 de dano de ataques.',
   vibora:'Um item macabro que permite aplicar um envenenamento fraco em inimigos.',
@@ -1733,13 +1738,14 @@ const somaItens = campo => Object.entries(ITENS).reduce((t, [k, it]) => t + (equ
 // kits: com todas as peças equipadas, dão um bônus de atributo
 const KITS = {
   viajante:{ nome:'Kit do Viajante', tier:'comum', itens:['espada', 'capacete', 'calca', 'botas'], atributo:2, soma:5, bonus:'+5 em Vitalidade' },
-  adagas:{ nome:'Kit da Adaga Dupla', tier:'incomum', itens:['invertida', 'adaga', 'luvas', 'botasagil'], atributo:1, soma:5, bonus:'+5 em Agilidade' }
+  adagas:{ nome:'Kit da Adaga Dupla', tier:'incomum', itens:['invertida', 'adaga', 'luvas', 'botasagil'], atributo:1, soma:5, bonus:'+5 em Agilidade' },
+  magofogo:{ nome:'Kit do Mago de Fogo', tier:'raro', itens:['pedra', 'luvasmarcadas', 'anelflamejante', 'grimorio'], atributo:3, soma:8, bonus:'+8 em Inteligência' }
 };
 const kitAtivo = kit => kit.itens.every(equipado);
 const bonus = i => Object.entries(ITENS).reduce((t, [k, it]) => t + (equipado(k) && it.atributo === i ? it.soma : 0), 0)
   + Object.values(KITS).reduce((t, kit) => t + (kit.atributo === i && kitAtivo(kit) ? kit.soma : 0), 0);
 // preços provisórios, em ouro
-const PRECOS = { cura:5, exp:8, presa:15, colar:25, adaga:40, capacete:12, calca:12, pedra:30, invertida:30, espada:20, vibora:60, chave:10, sabre:25, grimorio:90, anel:15, botas:20, botasagil:35, olho:35, luvas:35, vitalidade:80, mascara:75, vidamenor:8, elixir:12, fruta:40, furia:150, lagrima:200 };
+const PRECOS = { cura:5, exp:8, presa:15, colar:25, adaga:40, capacete:12, calca:12, pedra:60, luvasmarcadas:70, anelflamejante:80, invertida:30, espada:20, vibora:60, chave:10, sabre:25, grimorio:90, anel:15, botas:20, botasagil:35, olho:35, luvas:35, vitalidade:80, mascara:75, vidamenor:8, elixir:12, fruta:40, furia:150, lagrima:200 };
 const OURO_MISSAO = 15;
 const BONUS_MISSOES_DIA = 3; // só as 3 primeiras missões concluídas no dia dão XP e ouro (excluir e recriar não reinicia a conta)
 const OURO_MISSAO_UMA = 2;   // cada missão marcada, uma vez por dia
@@ -1818,15 +1824,15 @@ document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click',
     $('sub-' + o.dataset.sub).hidden = o !== b;
   });
 }));
-const ICONES_SLOT = ['capacete','colar','peitoral','calca','sapato','adaga'];
+const ICONES_SLOT = ['capacete','colar','peitoral','calca','sapato','adaga','luvas'];
 // slots do corpo: tipo aceito e posição (% no desenho)
 const SLOTS = {
   cabeca:['Cabeça','capacete',50,8], pescoco:['Pescoço','colar',50,22], peito:['Peito','peitoral',50,37],
-  pernas:['Pernas','calca',50,66], pes:['Pés','sapato',50,91],
+  maos:['Mãos','luvas',50,52], pernas:['Pernas','calca',50,66], pes:['Pés','sapato',50,91],
   maoE:['Mão esq.','arma',13,53], maoD:['Mão dir.','arma',87,53],
   ac1:['Acessório 1','acessorio',13,10], ac2:['Acessório 2','acessorio',87,10]
 };
-const TIPO = { adaga:'arma', colar:'colar', presa:'acessorio', invertida:'arma', espada:'arma', pedra:'acessorio', capacete:'capacete', calca:'calca', vibora:'acessorio', grimorio:'arma', anel:'acessorio', botas:'sapato', botasagil:'sapato', olho:'acessorio', luvas:'acessorio', vitalidade:'colar', mascara:'capacete' };
+const TIPO = { adaga:'arma', colar:'colar', presa:'acessorio', invertida:'arma', espada:'arma', pedra:'acessorio', capacete:'capacete', calca:'calca', vibora:'acessorio', grimorio:'arma', anel:'acessorio', botas:'sapato', botasagil:'sapato', olho:'acessorio', luvas:'luvas', luvasmarcadas:'luvas', anelflamejante:'acessorio', vitalidade:'colar', mascara:'capacete' };
 const equipado = k => Object.values(ficha.slots).includes(k);
 const emUso = k => Object.values(ficha.slots).filter(v => v === k).length;
 // há cópia sobrando e uma mão livre
@@ -1845,6 +1851,8 @@ if (!ficha.slots) { // quem já tinha itens equipados vai para os slots certos
   ficha.slots = {};
   for (const k in TIPO) if (ficha.equipado[k] && ficha.mochila[k] > 0) equipar(k);
 }
+// luvas ganharam um slot próprio (Mãos): quem já as tinha num acessório é movido
+for (const s of Object.keys(ficha.slots)) { const k = ficha.slots[s]; if (!SLOTS[s] || !TIPO[k] || SLOTS[s][1] !== TIPO[k]) { delete ficha.slots[s]; if (ficha.mochila[k] > 0 && TIPO[k]) equipar(k); } }
 let slotAberto = null;
 function desenharEquipamento(){
   const boneco = $('boneco');
