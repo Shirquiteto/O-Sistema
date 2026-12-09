@@ -1159,7 +1159,7 @@ $('jogador').addEventListener('submit', e => {
 // tutorial da primeira visita ao menu: [seletor destacado, título, texto]
 const PASSOS = [
   [null, 'Bem-vindo, jogador', 'Este é o menu principal. Vamos conhecer o essencial.'],
-  ['.vitais', 'HP, MP e Fatigue', 'HP é a sua vida e começa em 20. MP começa em 10, volta 1 por minuto e é gasto por habilidades, que você escolhe a cada 5 níveis. Fatigue sobe 1 a cada Dungeon concluída, cai 1 a cada 10 minutos e, em 10, bloqueia a entrada.'],
+  ['.vitais', 'HP, MP e Fatigue', 'HP é a sua vida, começa em 20 e volta 1 a cada 30 minutos. MP começa em 10, volta 1 por minuto e é gasto por habilidades, que você escolhe a cada 5 níveis. Fatigue sobe 1 a cada Dungeon concluída, cai 1 por hora e, em 10, bloqueia a entrada.'],
   ['.nivel', 'Nível, XP e Rank', 'Junte XP para subir de nível. Cada missão marcada dá XP, e completar todas dá um bônus. O Rank vai de E até S.'],
   ['.caixa:has(.atr)', 'Força e Agilidade', 'STR (Força): a cada 5 pontos acima de 10, +1 de dano na arma. Sem arma, o golpe causa 1. AGI (Agilidade): define quem ataca primeiro no turno.'],
   ['.caixa:has(.atr)', 'Vitalidade, Inteligência e Percepção', 'A cada 5 pontos acima de 10, VIT dá +1 de HP e INT dá +1 de MP. A cada 10, PER aumenta levemente a chance de itens raros.'],
@@ -1908,6 +1908,19 @@ function verificarRank(){
     cenaRank = false; ficha.rankVisto = nv; ficha.ouro += ouroRank; salvarFicha(); desenharFicha(); avisar(`Rank ${letra}: +${ouroRank} de ouro`);
   }, t + 4500);
 }
+// VIDA volta 1 a cada 30 minutos, mesmo com o app fechado; não volta durante uma luta
+const HP_PASSO = 30 * 60000;
+function regenerarHp(){
+  const max = hpMax(), agora = Date.now();
+  if (ficha.hp >= max || ficha.batalha) { ficha.hpT = agora; return false; }
+  ficha.hpT ||= agora;
+  const passos = Math.floor((agora - ficha.hpT) / HP_PASSO);
+  if (passos < 1) return false;
+  ficha.hp = Math.min(max, ficha.hp + passos);
+  ficha.hpT = ficha.hp >= max ? agora : ficha.hpT + passos * HP_PASSO;
+  salvarFicha(); return true;
+}
+setInterval(() => { if (regenerarHp()) desenharFicha(); }, 30000);
 function desenharFicha(){
   verificarConquistas();
   ajustarDuras();
@@ -1923,6 +1936,7 @@ function desenharFicha(){
   $('pontos').hidden = !ficha.pontos;
   $('pontos').textContent = `Toque num atributo para somar 1.`;
   $('s-nivel').textContent = ficha.nivel;
+  regenerarHp();
   // ganhar vida máxima soma na vida atual; nunca passa do máximo
   const max = hpMax();
   const hp = Math.min(max, ficha.hp + Math.max(0, max - (ficha.hpMax ?? max)));
@@ -2558,7 +2572,7 @@ const LOBO = (() => {
 })();
 const MONSTRO = (i, pose) => (i.nome.startsWith('Lobo') ? LOBO : GOBLIN)(pose);
 // DUNGEON
-const DG = { fadigaMax:10, recupera:600000 };
+const DG = { fadigaMax:10, recupera:3600000 }; // fatigue cai 1 por hora
 const DGS = {
   basica:{ nome:'Dungeon Básica', tier:'comum', nivel:10, chave:'chave', xp:40, ouro:[10, 20], tipo:'Goblin', qtd:[1, 2], hp:[1, 20], dano:[1, 5], agi:[5, 15], ids:['dg-chaves', 'dg-abrir'] },
   lupical:{ nome:'Dungeon Lupical', tier:'incomum', nivel:15, chave:'sabre', xp:60, ouro:[20, 50], tipo:'Lobo', qtd:[1, 4], hp:[1, 30], dano:[1, 6], agi:[3, 20], ids:['dg2-chaves', 'dg2-abrir'] }
@@ -2566,7 +2580,7 @@ const DGS = {
 const dgAtual = () => DGS[ficha.batalha?.dg || 'basica'];
 let morto = false;
 const sorteio = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-// fatigue cai 1 a cada 10 minutos, mesmo com o app fechado
+// fatigue cai 1 a cada hora, mesmo com o app fechado
 function fadiga(){
   ficha.fadiga ||= 0;
   const passos = Math.floor((Date.now() - (ficha.fadigaDesde || Date.now())) / DG.recupera);
@@ -2603,7 +2617,7 @@ function entrarDungeon(id){
     const hp = sorteio(...d.hp);
     return { nome:`${d.tipo} ${n + 1}`, hp, hpMax:hp, dano:sorteio(...d.dano), agi:sorteio(...d.agi), veneno:false };
   });
-  ficha.batalha = { dg:id, inimigos, alvo:0, log:['Os inimigos surgem.'], fim:null };
+  ficha.batalha = { dg:id, inimigos, alvo:0, log:['Os inimigos surgem.'], fim:null }; ficha.hpT = Date.now(); // a vida só volta com o tempo depois da luta
   salvarFicha(); desenharFicha(); abrirPortal();
 }
 // cena da chave; a batalha é montada por baixo do clarão
@@ -2794,7 +2808,7 @@ $('c-usar').addEventListener('click', () => {
 });
 $('c-sair').addEventListener('click', () => {
   if (morto) return location.reload();
-  ficha.batalha = null; salvarFicha(); desenharFicha(); desenharBatalha();
+  ficha.batalha = null; ficha.hpT = Date.now(); salvarFicha(); desenharFicha(); desenharBatalha();
 });
 let dgPendente = 'basica';
 for (const [id, d] of Object.entries(DGS)) $(d.ids[1]).addEventListener('click', () => {
@@ -2896,7 +2910,7 @@ const PASSOS_DG = [
   ['Sua primeira Dungeon', 'Você enfrenta alguns monstros numa única rodada. Cada barra acima da cabeça mostra o HP de quem está em campo.'],
   ['Atacar e alvo', 'Toque num monstro para escolhê-lo como alvo e depois em Atacar. Seu dano vem da arma e da Força. Quem tiver mais Agilidade age primeiro.'],
   ['Consumível e Fugir', 'Consumível usa uma poção no seu turno. Fugir tem chance de dar certo, que cai contra monstros mais fortes. Se falhar, eles atacam.'],
-  ['Recompensa e riscos', 'Vencer dá XP e 1 de Fatigue. Com Fatigue 10 você não entra mais, e ele cai 1 a cada 10 minutos. O HP perdido continua depois da luta.'],
+  ['Recompensa e riscos', 'Vencer dá XP e 1 de Fatigue. Com Fatigue 10 você não entra mais, e ele cai 1 por hora. O HP perdido continua depois da luta e volta 1 a cada 30 minutos.'],
   ['Cuidado', 'Se o seu nível for menor que o da Dungeon e você morrer, perde todo o progresso. A chave é gasta ao entrar.']
 ];
 let passoDg = 0;
