@@ -668,6 +668,10 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
 @keyframes respirar{0%,100%{scale:1 1}50%{scale:1.025 1.05}}
 @keyframes abanar{0%,100%{rotate:-7deg}50%{rotate:9deg}}
 @media (prefers-reduced-motion:reduce){.goblin.parado,.goblin.parado .cauda{animation:none}}
+#nf-lista{max-height:55vh;overflow-y:auto;text-align:left}
+#nf-lista h3{margin:0 0 6px;font-size:1rem}
+#nf-lista h3:not(:first-child){margin-top:16px}
+.versao{display:block;margin-top:12px;text-align:center;opacity:.6}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -723,6 +727,7 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
       <p id="cn-status"></p>
       <small id="cn-sync" aria-live="polite"></small>
       <button type="button" id="cn-botao">Entrar / criar conta</button>
+      <small id="pf-versao" class="versao"></small>
     </section>
     <section class="janela" data-aba="Amigos" hidden>
       <button type="button" class="voltar" data-ir="Status">‹ Voltar</button>
@@ -909,15 +914,7 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
     <div id="notif" role="dialog" aria-modal="true" aria-labelledby="nf-nome" hidden>
       <div>
         <h2 id="nf-nome">Notificações</h2>
-        <div id="nf-lista">
-          <h3>Patch notes 1.6</h3>
-          <ul>
-            <li>Sistema de amigos adicionado</li>
-            <li>Sistema de id adicionado</li>
-            <li>Conquistas adicionadas</li>
-            <li>Drops de monstros adicionados</li>
-          </ul>
-        </div>
+        <div id="nf-lista"></div>
         <button type="button" id="nf-fechar">Fechar</button>
       </div>
     </div>
@@ -2260,6 +2257,42 @@ function desenharMolduras(){
   }));
 }
 desenharMolduras();
+// HISTÓRICO DE PATCHES: o mais novo vem primeiro. Para lançar um patch, adicione um bloco no topo.
+const PATCHES = [
+  { versao: '1.7', itens: [
+    'Filtro de nomes e bios impróprios',
+    'Aviso para reiniciar a página quando o save da nuvem é mais novo',
+    'Bônus de XP e ouro das missões limitado às 3 primeiras do dia',
+    'Fadiga recupera 1 por hora e a vida regenera 1 a cada 30 minutos',
+    'Pedra de Fogo agora é rara e dá +4 de Inteligência',
+    'Novos itens: Luvas marcadas e Anel Flamejante',
+    'Novos kits: Mago de Fogo e Rastreador',
+    'Novo espaço de equipamento para luvas (Mãos)',
+    'Os itens mostram a qual kit pertencem',
+    '+1 ponto de status a cada nível',
+    'Monstros animados quando estão parados',
+  ] },
+  { versao: '1.6', itens: [
+    'Sistema de amigos adicionado',
+    'Sistema de id adicionado',
+    'Conquistas adicionadas',
+    'Drops de monstros adicionados',
+  ] },
+];
+const VERSAO_ATUAL = PATCHES[0].versao;
+(() => {
+  const lista = $('nf-lista');
+  lista.textContent = '';
+  PATCHES.forEach(p => {
+    const h = document.createElement('h3');
+    h.textContent = 'Patch notes ' + p.versao;
+    const ul = document.createElement('ul');
+    p.itens.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+    lista.append(h, ul);
+  });
+  const v = $('pf-versao');
+  if (v) v.textContent = 'Versão ' + VERSAO_ATUAL;
+})();
 // CONQUISTAS: ficam em ficha.conquistas (id → dia). A recompensa é entregue na hora em que se desbloqueia.
 // "secreta": a lista só mostra nome e dica depois de desbloqueada.
 const RANKS_CQ = [['D', 10, 20], ['C', 20, 40], ['B', 30, 60], ['A', 40, 100], ['S', 60, 150], ['Celestial', 100, 300]];
@@ -2341,7 +2374,7 @@ function desenharConquistas(){
 }
 document.querySelector('nav [data-ir="Conquistas"]').addEventListener('click', desenharConquistas);
 // PATCH NOTES: o ponto vermelho do sino some depois que o jogador abre as notificações
-const VERSAO_NOTAS = '1.6';
+const VERSAO_NOTAS = VERSAO_ATUAL;
 const notasVistas = () => { try { return localStorage.getItem('notasVistas') === VERSAO_NOTAS; } catch { return false; } };
 $('sino-ponto').hidden = notasVistas();
 $('sino').addEventListener('click', () => { try { localStorage.setItem('notasVistas', VERSAO_NOTAS); } catch {} $('sino-ponto').hidden = true; });
