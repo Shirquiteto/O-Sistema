@@ -642,6 +642,16 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
 #cq-aviso span{font-size:.95rem;color:#9fc0e6}
 @keyframes cq-entra{0%{opacity:0;transform:translateY(-20px)}8%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
 @media (prefers-reduced-motion:reduce){#cq-aviso{animation:none}}
+
+/* aviso para reiniciar a página (save da nuvem diferente do deste aparelho) */
+#recarregar{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:#000d;animation:surgir .25s backwards}
+#recarregar[hidden]{display:none}
+#recarregar>div{box-sizing:border-box;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;padding:24px 20px;background:#020817;border:1.5px solid #ffd76a;border-radius:6px;box-shadow:0 0 24px #ffd76a66}
+#recarregar h2{margin:0;text-align:center;font-size:1.4rem;color:#ffd76a}
+#recarregar p{margin:0;text-align:center;color:#dff1ff;line-height:1.35}
+#recarregar button{padding:13px;font:600 1.1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;box-shadow:0 0 10px var(--glow);cursor:pointer}
+#recarregar button.sec{background:none;box-shadow:none;border-color:#0b5cff66;color:#9fc0e6;font-weight:400}
+@media (prefers-reduced-motion:reduce){#recarregar{animation:none}}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -963,6 +973,14 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
         <button type="button" id="dr-ok">Continuar</button>
       </div>
     </div>
+    <div id="recarregar" role="alertdialog" aria-modal="true" aria-labelledby="rc-titulo" hidden>
+      <div>
+        <h2 id="rc-titulo">Reinicie a página</h2>
+        <p id="rc-texto"></p>
+        <button type="button" id="rc-ok">Reiniciar página</button>
+        <button type="button" id="rc-depois" class="sec" hidden>Continuar assim</button>
+      </div>
+    </div>
     <div id="cq-aviso" role="status" hidden><small>CONQUISTA DESBLOQUEADA</small><b id="cq-av-nome"></b><span id="cq-av-rec"></span></div>
     <div id="glitch-aviso" role="alertdialog" aria-modal="true" aria-labelledby="ga-titulo" hidden>
       <div>
@@ -1268,10 +1286,36 @@ async function nuvemSalvar(segundoPlano = false){
   if (!sessao || !nuvemPronto) return;
   if (nuvemOcupado) return nuvemAgendar();
   nuvemOcupado = true; nuvemPendente = false; nuvemStatus('Sincronizando…');
-  try { await nuvemEnviar(pacote(), segundoPlano); nuvemStatus(`Salvo na nuvem às ${hora()}`); registrarPerfil().catch(() => {}); }
+  try {
+    if (await nuvemMaisNova()) { nuvemOcupado = false; return nuvemOutroAparelho(); } // não sobrescreve um save mais novo
+    await nuvemEnviar(pacote(), segundoPlano); nuvemStatus(`Salvo na nuvem às ${hora()}`); registrarPerfil().catch(() => {}); }
   catch (e) { nuvemStatus(falha(e)); nuvemAgendar(30000); }
   nuvemOcupado = false;
 }
+// a nuvem tem um save mais novo do que o que este aparelho conhece? (outro aparelho jogou depois)
+async function nuvemMaisNova(){
+  const visto = lerLocal('nuvemEm'), token = await tokenValido();
+  if (!visto || !token) return false;
+  const [linha] = await nuvemApi(`/rest/v1/saves?select=atualizado_em&user_id=eq.${sessao.uid}`, { token });
+  return !!linha && new Date(linha.atualizado_em) > new Date(visto);
+}
+// janela que pede para reiniciar a página; com "podeContinuar" o jogador pode seguir só neste aparelho
+function pedirReinicio(texto, podeContinuar){
+  $('rc-texto').textContent = texto; $('rc-depois').hidden = !podeContinuar; $('recarregar').hidden = false;
+}
+function nuvemOutroAparelho(){
+  nuvemPronto = false; clearTimeout(nuvemTempo); nuvemPendente = false; // nada sobe até reiniciar
+  nuvemStatus('O save da nuvem é mais novo (outro aparelho). Reinicie a página.');
+  pedirReinicio('O save da nuvem foi atualizado em outro aparelho. Reinicie a página para carregar o progresso mais recente.', false);
+}
+$('rc-ok').addEventListener('click', () => location.reload());
+$('rc-depois').addEventListener('click', () => $('recarregar').hidden = true);
+async function nuvemVerificar(){
+  if (!sessao || !nuvemPronto || nuvemOcupado || document.hidden) return;
+  try { if (await nuvemMaisNova()) nuvemOutroAparelho(); } catch {}
+}
+document.addEventListener('visibilitychange', nuvemVerificar);
+setInterval(nuvemVerificar, 60000);
 function nuvemAgendar(espera = 4000){
   if (!sessao || !nuvemPronto) return;
   nuvemPendente = true; clearTimeout(nuvemTempo); nuvemTempo = setTimeout(() => nuvemSalvar(), espera);
@@ -1345,7 +1389,11 @@ async function nuvemIniciar(){
     if (local) await nuvemEnviar();
     nuvemPronto = true; nuvemStatus(local ? `Salvo na nuvem às ${hora()}` : '');
     registrarPerfil().catch(() => {});
-  } catch (e) { nuvemStatus(falha(e)); nuvemPronto = true; nuvemAgendar(30000); }
+  } catch (e) {
+    // sem saber o que há na nuvem, nada sobe: o jogo segue só neste aparelho até a página ser reiniciada
+    nuvemStatus(falha(e)); nuvemPronto = false;
+    if (sessao) pedirReinicio('Não foi possível conectar à nuvem. Você está jogando com o save deste aparelho, que pode ser diferente do da nuvem. Reinicie a página para tentar de novo.', true);
+  }
 }
 function nuvemConflito(nuvem){
   $('cn-nuvem').textContent = `Nuvem: nível ${nivelDe(nuvem.dados)}`;
@@ -2902,7 +2950,7 @@ function desenharHabilidades(){
 }
 function verificarHabilidade(){
   if (morto || $('sistema').hidden || ficha.batalha || !$('hab-escolha').hidden) return;
-  if (['chamado', 'portal', 'premio', 'novo-titulo', 'tutorial', 'dg-tutorial', 'perigo', 'cena', 'criador', 'conta', 'glitch-aviso', 'dg-res'].some(id => $(id) && !$(id).hidden)) return;
+  if (['chamado', 'portal', 'premio', 'novo-titulo', 'tutorial', 'dg-tutorial', 'perigo', 'cena', 'criador', 'conta', 'glitch-aviso', 'dg-res', 'recarregar'].some(id => $(id) && !$(id).hidden)) return;
   const marco = proximoMarco();
   if (ficha.nivel < marco) return;
   ficha.habilidades ||= []; ficha.habFeitos ||= []; ficha.habOpcoes ||= {};
