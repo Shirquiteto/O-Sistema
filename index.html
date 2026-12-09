@@ -652,6 +652,10 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
 #recarregar button{padding:13px;font:600 1.1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;box-shadow:0 0 10px var(--glow);cursor:pointer}
 #recarregar button.sec{background:none;box-shadow:none;border-color:#0b5cff66;color:#9fc0e6;font-weight:400}
 @media (prefers-reduced-motion:reduce){#recarregar{animation:none}}
+
+/* aviso de kit na descrição do item */
+#detalhe #d-kit{margin:0;padding:10px 12px;border:1px solid currentColor;border-radius:6px;background:#031030;font-size:1.02rem;line-height:1.35;white-space:pre-line;text-align:left}
+#detalhe #d-kit[hidden]{display:none}
 </style>
 <main id="menu" aria-label="Menu principal">
   <form id="jogador">
@@ -962,6 +966,7 @@ nav span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
         <h2 id="d-nome"></h2>
         <div class="topo"><dl id="d-caixas"></dl><span id="d-icone"></span></div>
         <p id="d-desc"></p>
+        <p id="d-kit" hidden></p>
         <button type="button" id="d-fechar">Fechar</button>
       </div>
     </div>
@@ -1163,7 +1168,7 @@ const PASSOS = [
   ['.nivel', 'Nível, XP e Rank', 'Junte XP para subir de nível. Cada missão marcada dá XP, e completar todas dá um bônus. O Rank vai de E até S.'],
   ['.caixa:has(.atr)', 'Força e Agilidade', 'STR (Força): a cada 5 pontos acima de 10, +1 de dano na arma. Sem arma, o golpe causa 1. AGI (Agilidade): define quem ataca primeiro no turno.'],
   ['.caixa:has(.atr)', 'Vitalidade, Inteligência e Percepção', 'A cada 5 pontos acima de 10, VIT dá +1 de HP e INT dá +1 de MP. A cada 10, PER aumenta levemente a chance de itens raros.'],
-  ['.caixa:has(.atr)', 'Pontos de status', 'Quando tiver pontos disponíveis, toque num atributo para aumentá-lo.'],
+  ['.caixa:has(.atr)', 'Pontos de status', 'Você ganha 1 ponto a cada nível. Quando tiver pontos disponíveis, toque num atributo para aumentá-lo.'],
   ['nav [data-ir="Missões"]', 'Missões', 'Crie de 3 a 8 missões diárias. Elas reiniciam à meia-noite de Brasília. Ao completar todas, escolha um prêmio.'],
   ['nav [data-ir="Inventário"]', 'Inventário', 'Veja, use e equipe seus itens. Toque no nome de um item para ver os detalhes.'],
   ['nav [data-ir="Equipar"]', 'Equipamento', 'Escolha o que vai em cada parte do corpo. Os bônus valem só com o item equipado.'],
@@ -1538,7 +1543,7 @@ const XP_MISSAO = 20; // cada missão marcada, uma vez por dia
 const XP_DIARIA = { E:100, D:150, C:200, B:300, A:400, S:400 }; // missão diária completa
 function ganharXp(valor){
   ficha.xp += valor;
-  while (ficha.xp >= xpPara(ficha.nivel)) { ficha.xp -= xpPara(ficha.nivel); ficha.nivel++; }
+  while (ficha.xp >= xpPara(ficha.nivel)) { ficha.xp -= xpPara(ficha.nivel); ficha.nivel++; ficha.pontos = (ficha.pontos || 0) + 1; } // cada nível dá 1 ponto de status
 }
 const RANKS = [[100,'Celestial'], [60,'S'], [40,'A'], [30,'B'], [20,'C'], [10,'D'], [1,'E']];
 const rankDe = nivel => RANKS.find(([minimo]) => nivel >= minimo)[1];
@@ -1684,6 +1689,10 @@ function abrirDetalhe(k){
   $('d-caixas').innerHTML = dados.map(([t, v]) => `<div><dt>${t}</dt><dd${t === 'Raridade' ? ` style="color:${tier.cor}"` : ''}>${v}</dd></div>`).join('');
   $('d-icone').innerHTML = icone(item.icone, tier.cor);
   $('d-desc').textContent = `${DESC[k]} Efeito: ${item.efeito}.`;
+  const kits = Object.values(KITS).filter(kit => kit.itens.includes(k)), dk = $('d-kit');
+  dk.hidden = !kits.length;
+  dk.style.color = kits.length ? TIERS[kits[0].tier].cor : '';
+  dk.textContent = kits.map(kit => `Faz parte do ${kit.nome} (${TIERS[kit.tier].nome}). Peças: ${kit.itens.map(i => ITENS[i].nome).join(', ')}. Com as ${kit.itens.length} equipadas: ${kit.bonus}.`).join('\n');
   $('detalhe').hidden = false;
 }
 $('eq-editar').addEventListener('click', () => abrirCriador(desenharEquipamento));
@@ -1739,7 +1748,8 @@ const somaItens = campo => Object.entries(ITENS).reduce((t, [k, it]) => t + (equ
 const KITS = {
   viajante:{ nome:'Kit do Viajante', tier:'comum', itens:['espada', 'capacete', 'calca', 'botas'], atributo:2, soma:5, bonus:'+5 em Vitalidade' },
   adagas:{ nome:'Kit da Adaga Dupla', tier:'incomum', itens:['invertida', 'adaga', 'luvas', 'botasagil'], atributo:1, soma:5, bonus:'+5 em Agilidade' },
-  magofogo:{ nome:'Kit do Mago de Fogo', tier:'raro', itens:['pedra', 'luvasmarcadas', 'anelflamejante', 'grimorio'], atributo:3, soma:8, bonus:'+8 em Inteligência' }
+  magofogo:{ nome:'Kit do Mago de Fogo', tier:'raro', itens:['pedra', 'luvasmarcadas', 'anelflamejante', 'grimorio'], atributo:3, soma:8, bonus:'+8 em Inteligência' },
+  rastreador:{ nome:'Kit do Rastreador', tier:'raro', itens:['mascara', 'vitalidade', 'vibora', 'olho'], atributo:4, soma:5, bonus:'+5 em Percepção' }
 };
 const kitAtivo = kit => kit.itens.every(equipado);
 const bonus = i => Object.entries(ITENS).reduce((t, [k, it]) => t + (equipado(k) && it.atributo === i ? it.soma : 0), 0)
@@ -2688,7 +2698,7 @@ function mostrarResultado(){
   const nova = ficha.nivel > g.nivelAntes;
   $('dr-lista').replaceChildren(
     linha('XP', '+' + g.xp), linha('Ouro', '+' + g.ouro), linha('Fatigue', '+' + g.fadiga),
-    ...(nova ? [linha('Nível', `${g.nivelAntes} → ${ficha.nivel}`, { classe:'novo' })] : []),
+    ...(nova ? [linha('Nível', `${g.nivelAntes} → ${ficha.nivel}`, { classe:'novo' }), linha('Pontos de status', '+' + (ficha.nivel - g.nivelAntes), { classe:'novo' })] : []),
     ...(itens.length ? [Object.assign(document.createElement('li'), { className:'sec', textContent:'Itens obtidos' })] : []),
     ...itens.map(([k, q]) => linha(ITENS[k].nome, '×' + q, { icone:icone(ITENS[k].icone, tierDe(k).cor) })));
   $('dg-res').hidden = false;
