@@ -133,7 +133,7 @@ nav button{font-size:.8rem;min-width:0}
 #esc-lista p{margin:0}
 #esc-lista button{padding:10px;font:600 1rem "Exo 2",system-ui,sans-serif;color:#fff;background:#06205c;border:1.5px solid var(--glow);border-radius:6px;cursor:pointer}
 #menu:has([data-aba="Inventário"]:not([hidden])){padding-inline:8px}
-#menu:has([data-aba="Inventário"]:not([hidden])) #sistema{max-width:520px;padding-block:8px}
+#menu:has([data-aba="Inventário"]:not([hidden])) #sistema{max-width:520px;padding-top:8px;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .janela[data-aba="Inventário"]{padding:16px 12px}
 #inventario li:not(.secao){align-items:flex-start;gap:14px;padding:16px 0}
 #inventario li>.ico{width:68px;height:68px;box-sizing:border-box;--folga:5px;border:1.5px solid #0b5cff88;border-radius:8px;background:#031030}
@@ -1079,6 +1079,8 @@ nav:not(:has(button:not(.ponte))){display:none}
             <label>Descrição (opcional) <input id="gl-campo-info" type="text" maxlength="120" autocomplete="off"></label>
             <button type="submit" id="gl-criar">Criar guilda</button>
           </form>
+        </div>
+        <div id="gl-todas">
           <h2>Guildas existentes</h2>
           <form id="gl-form-busca">
             <label>Buscar pelo nome <input id="gl-campo-busca" type="search" maxlength="20" autocomplete="off"></label>
@@ -2758,11 +2760,12 @@ async function desenharGuildas(){
       $('gl-ouro').textContent = `Seu ouro: ${ficha.ouro}`;
       $('gl-criar').textContent = `Criar guilda (${GUILDA.custo} de ouro)`;
       $('gl-criar').disabled = ficha.ouro < GUILDA.custo;
-      const lista = await nuvemRpc('guilda_listar', { p_busca:glBusca });
-      $('gl-vazio').hidden = lista.length > 0;
-      $('gl-lista').replaceChildren(...lista.map(g => glLinha(g.nome, g.descricao, `${g.membros} / ${GUILDA.maxMembros} membros · Líder: ${nomeSeguro(g.lider_nome || 'Jogador')}`,
-        glBotao('Entrar', () => glEntrar(g), { desativar:g.membros >= GUILDA.maxMembros }))));
     }
+    // lista de todas as guildas existentes (quem já está numa guilda só consulta)
+    const lista = await nuvemRpc('guilda_listar', { p_busca:glBusca });
+    $('gl-vazio').hidden = lista.length > 0;
+    $('gl-lista').replaceChildren(...lista.map(g => glLinha(g.nome, g.descricao, `${g.membros} / ${GUILDA.maxMembros} membros · Líder: ${nomeSeguro(g.lider_nome || 'Jogador')}${g.minha ? ' · Sua guilda' : ''}`,
+      minha ? null : glBotao('Entrar', () => glEntrar(g), { desativar:g.membros >= GUILDA.maxMembros }))));
   } catch (e) { glMsg(motivo(e)); }
 }
 // linha de um membro: o líder troca o cargo; líder e vice expulsam quem está abaixo deles
